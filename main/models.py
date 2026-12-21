@@ -18,6 +18,8 @@ class SearchManager(models.Manager):
         "pg": "1",
         "ord": "rnd"
     }
+    NUMERIC_FIELDS = ('size', 'insideLeg')
+
     def search(self, parameters):
         for param in self.DEFAULTS.keys():
             if param not in parameters:
@@ -39,8 +41,12 @@ class SearchManager(models.Manager):
             ('ws', 'il', 'br', 'st', 'col', 'cl', 'con'),
             ('size', 'insideLeg', 'brand', 'legStyle', 'colour', 'closure', 'ebayCondition')
         ):
-            if parameters[param]:
-                qs = qs.filter(**{f"{field}__in": parameters[param]})
+            values = parameters[param]
+            if values and field in self.NUMERIC_FIELDS:
+                # Ignore non-numeric values (bad links, injection scans) instead of crashing.
+                values = [v for v in values if str(v).strip().isdigit()]
+            if values:
+                qs = qs.filter(**{f"{field}__in": values})
 
         ordering = parameters['ord'][0] if type(parameters['ord']) is list else parameters['ord']
         if ordering == 'lp':
@@ -54,6 +60,7 @@ class SearchManager(models.Manager):
             page = int(parameters['pg'][0])
         except (ValueError, IndexError):
             page = 1
+        page = max(page, 1)  # negative/zero pages would crash the queryset slice
 
         total = qs.count()
         items = list(qs[45*(page-1):45*page])

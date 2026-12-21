@@ -7,7 +7,9 @@ from django.utils import timezone
 from .. import models
 from .. import utils as tools
 from .constants import APPROVED_USERS
-import json, datetime, io, csv
+import json, datetime, io, csv, logging
+
+upload_log = logging.getLogger("main.upload")
 
 
 def admin_page(request):
@@ -79,14 +81,22 @@ def upload_item(request):
         user = authenticate(request, username=username, password=password)
         if (user is not None) and (username in APPROVED_USERS):
             login(request, user)
-            item = json.loads(request.POST["item"])
+            raw_item = request.POST.get("item", "")
+            sku = "?"
             try:
-                dupe_item = models.Jean.objects.get(sku=item["sku"])
-                return HttpResponse("Failure - Item is a duplicate")
-            except models.Jean.DoesNotExist:
+                item = json.loads(raw_item)
+                sku = item.get("sku", "?")
+                if models.Jean.objects.filter(sku=item["sku"]).exists():
+                    return HttpResponse("Failure - Item is a duplicate")
                 new_item = models.Jean(**item)
                 new_item.save()
-                return HttpResponse("Success")
+            except Exception as e:
+                # Log the reason and the item data (product fields only, never the
+                # credentials) so failed uploads can be diagnosed and re-run.
+                upload_log.exception("upload_item failed for sku=%s item=%s", sku, raw_item[:4000])
+                # Keep the 500 status so the upload script treats it as a failure, as before.
+                return HttpResponse(f"Failure - {type(e).__name__}: {e}", status=500)
+            return HttpResponse("Success")
     return HttpResponse("Failure")
 
 @csrf_exempt

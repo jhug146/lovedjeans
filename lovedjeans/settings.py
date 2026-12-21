@@ -152,4 +152,30 @@ SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECIRE =  True
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
-
+# Errors: with DEBUG=False and no ADMINS, Django discards tracebacks by default.
+# Log every unhandled exception (with traceback) and app warnings to a file.
+# Rotation is done by /etc/logrotate.d/lovedjeans (WatchedFileHandler reopens the
+# file after rotation, which is safe with several gunicorn workers).
+LOG_DIR = os.environ.get("LOVEDJEANS_LOG_DIR", "/var/log/lovedjeans")
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "verbose": {"format": "%(asctime)s %(levelname)s %(name)s pid=%(process)d: %(message)s"},
+    },
+    "handlers": {
+        "errors_file": {
+            "class": "logging.handlers.WatchedFileHandler",
+            "filename": os.path.join(LOG_DIR, "django-errors.log"),
+            "formatter": "verbose",
+            "level": "WARNING",
+        },
+    },
+    "loggers": {
+        # "Internal Server Error: /path" + full traceback for every 500
+        "django.request": {"handlers": ["errors_file"], "level": "ERROR", "propagate": True},
+        "django.security": {"handlers": ["errors_file"], "level": "WARNING", "propagate": True},
+        # App-level logging, e.g. logging.getLogger("main.upload")
+        "main": {"handlers": ["errors_file"], "level": "INFO", "propagate": True},
+    },
+}
