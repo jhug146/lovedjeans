@@ -109,11 +109,15 @@ def delete_item(request):
     except models.Jean.DoesNotExist:
         pass
     if "website_order" in request.POST:
-        if request.POST["website_order"] == "no":
-            try:
+        try:
+            if request.POST["website_order"] == "no":
                 tools.delete_folder(f"staticfiles/media/product-images/{sku}")
-            except ValueError:
-                return HttpResponse("Failure")
+            else:
+                # Website sale: order emails link to the first image, so keep only that.
+                # prune_sold_images removes the folder 90 days later.
+                tools.keep_only_first_image(f"staticfiles/media/product-images/{sku}")
+        except (ValueError, OSError):
+            return HttpResponse("Failure")
     if "stay" in request.POST:
         return redirect("/admin_page/")
     return HttpResponse("Success")
