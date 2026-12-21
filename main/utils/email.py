@@ -15,7 +15,7 @@ def _send_email(html, subject, email, name):
     }
     data = json.dumps({
         "sender": {
-            "name": "Loved Jeans",
+            "name": "Lovedjeans",
             "email": "jubblyjeans@gmail.com"
         },
         "to": [{

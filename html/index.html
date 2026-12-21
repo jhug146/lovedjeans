@@ -1,7 +1,7 @@
 {% extends "base-template.html" %}
 
 {% block title %}
-<title>Loved Jeans</title>
+<title>Lovedjeans - Pre-loved Designer Jeans</title>
 {% endblock %}
 
 {% block main %}
@@ -9,6 +9,10 @@
   <img id='home-main-image' src="{% static 'media/home-main.jpg'%}">
   {% load static %}
   <img id='main-sub-heading' src="{% static 'media/sub_heading.jpg'%}">
+  <div id='home-intro'>
+    <h1>Pre-loved designer jeans</h1>
+    <p>Used and new-with-tags jeans from Diesel, G-Star, Replay, Levi's and more. Every pair is hand-checked to make sure it's genuine and hand-measured, so you know exactly what you're getting. Free UK delivery, and same-day dispatch on weekday orders placed before 2pm. <a href="{% url 'about' %}">About us</a></p>
+  </div>
   <div id='main-main'>
     <div id='gender-shops'>
       <a href="{% url 'items' %}?gen=men" class='shop-links'>

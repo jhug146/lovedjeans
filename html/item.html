@@ -4,6 +4,29 @@
 <title>{{ item.page_title }}</title>
 {% endblock %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ item.title|escapejs }}",
+  "sku": "{{ item.sku|escapejs }}",
+  "brand": {"@type": "Brand", "name": "{{ item.brand|escapejs }}"},
+  {% if item.image_title %}"image": "https://www.lovedjeans.co.uk{{ item.image_title.0|escapejs }}",{% endif %}
+  "description": "{% if item.is_new %}New with tags{% else %}Used (pre-loved){% endif %} {{ item.brand|escapejs }} {{ item.model|escapejs }} jeans, measured size {{ item.measuredSize|escapejs }}.",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://www.lovedjeans.co.uk{% url 'item' sku=item.sku %}",
+    "priceCurrency": "GBP",
+    "price": "{{ item.price|floatformat:2 }}",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "{% if item.is_new %}https://schema.org/NewCondition{% else %}https://schema.org/UsedCondition{% endif %}",
+    "seller": {"@type": "Organization", "name": "{{ business.trading_name }}"}
+  }
+}
+</script>
+{% endblock %}
+
 {% block main %}
 <div id='main-item-div'>
   <div id='item-left-col'></div>
@@ -29,6 +52,7 @@
         </div>
         <div id='purchase-buttons'>
           <p id='purchase-price'>£{{ item.price }}</p>
+          <p id='purchase-condition'><strong>Condition:</strong> {% if item.is_new %}New with tags{% else %}Used (pre-loved){% if item.condition_note %} – {{ item.condition_note }}{% endif %}{% endif %}</p>
           <button {% if item.sku in skus %}id='added-to-cart'{% else %}id='add-to-cart'{% endif %}>{% if item.sku in skus %}Added to Cart{% else %}Add to Cart{% endif %}</button>
           <a href="{% url 'cart' %}" id='view-cart-item' class='view-cart-hidden' {% if item.sku in skus %}style="display: block"{% endif %}>View Cart</a>
           <button id='buy-it-now'>Buy it Now</button>
@@ -85,7 +109,7 @@
           <ul id='condition-list'>{% if item.condition1 != ' ' and item.condition1 != 'None' and item.condition1 != 'none' and item.condition1 %}<li class='list1'>{{ item.condition1 }}</li>{% endif %}{% if item.condition2 != ' ' and item.condition2 != 'None' and item.condition2 != 'none' and item.condition2 %}<li class='list1'>{{ item.condition2 }}</li>{% endif %}{% if item.condition3 != ' ' and item.condition3 != 'None' and item.condition3 != 'none' and item.condition3 %}<li class='list1'>{{ item.condition3 }}</li>{% endif %}</ul>
         </div>
         <div class='spe-list' id='siz-list' style='display:none'>
-          <p class='ispe-text'>At Loved Jeans we know how hard it is to buy well fitting jeans, especially online. So to make sure that the jeans you buy will fit you we measure every pair of jeans and we list them as this size. 
+          <p class='ispe-text'>At Lovedjeans we know how hard it is to buy well fitting jeans, especially online. So to make sure that the jeans you buy will fit you we measure every pair of jeans and we list them as this size. 
             A lot of jeans differ from the label size, they may shrink or stretch over time, they may have been taken up or in and they may never have had the right label on in the first place. To work out what size you need please follow these simple steps
           </p>
           <h3 class='ispe-title'>
@@ -132,26 +156,12 @@
 
           <div class='spe-list' id='shi-list' style='display:none'>
             <h2 class='ispe-title'><strong>Shipping</strong></h2>
-            <p class='ispe-text'>Same day dispatch on all orders before 2pm</p>
-            <p class='ispe-text'>All orders placed before 2pm Monday to Friday will be dispatched that same day. If you place an order on a Friday after 2pm it will be dispatched the following Monday.</p>
-            <h3 class='ispe-title'><strong>Shipping on all UK orders is free</strong></h3>
-            <p class='ispe-text'>Our standard UK service is Hermes Tracked and is free of charge. You should receive your order within 2-3 working days from the date of dispatch. Unfortunately we are not able to guarantee a specific shipping date. If you are out, a calling card will be left and you will need to arrange re-shipping yourself or collect the item from your nearest Hermes depot. If you fail to collect your item within the required time, it will be returned to us and re-dispatched at your cost.</p>
-            <h3 class='ispe-title'><strong>European Shipping</strong></h3>
-            <p class='ispe-text'>Our standard European service is Royal Mail International Tracked, and costs from £8.50. You should receive your order within 2-6 working days from the date of dispatch. Unfortunately we are not able to guarantee a specific shipping date. The charge for this service is determined by your location. This charge is confirmed both in your basket and before you make your payment.</p>
-            <h3 class='ispe-title'><strong>International Shipping (Rest Of The World)</strong></h3>
-            <p class='ispe-text'>Our standard International service is Royal Mail International Tracked, and costs from £15.50. You should receive your order within 3-7 working days from the date of dispatch. Unfortunately we are not able to guarantee a specific shipping date. The charge for this service is determined by the weight of your parcel. This charge is confirmed both in your basket and before you make your payment.</p>
+            {% include "policies/_shipping_body.html" with h_class='ispe-title' p_class='ispe-text' %}
           </div>
 
           <div class='spe-list' id='ret-list' style='display:none'>
-            <h1 class='ispe-title'>
-              <strong>Returns Policy</strong>
-            </h1>
-            <p class='ispe-text'>We aim to process your return within 1 working day of it arriving on our premises. All returns for a refund must be organised within 30 days of placing your order. Items to be returned must be in their original condition and as originally described and photographed.</p>
-            <h2 class='ispe-title'><strong>Returns Procedure</strong></h2>
-            <p class='ispe-text'>If you would like to return an item(s) please print out your original order confirmation that was emailed to you when you completed the purchase and include this in the package. Please send your item back to the address below. We advise that all items are returned in suitable packaging to protect the product in transit. To ensure that your package arrives safely to our warehouse we normally advise that items are posted back via a signed on delivery service. We are not liable for any packages lost or damaged in the post.</p>
-            <p class='ispe-text'><strong>RETURNS<br>FINMERE COTTAGE<br>MERE ROAD<br>FINMERE<br>BUCKS<br>MK18 4AR</p></strong>
-            <p class='ispe-text'>Once the returned goods have been received, checked and verified, your card or PayPal account will be credited. We aim to process the return and refund within 3 working days of it arriving on our premises but please allow up to 14 days. </p>
-            <p class='ispe-text'><i>Please be aware that customers are responsible for the cost of return postage unless the items is faulty or not correctly described</i></p>
+            <h2 class='ispe-title'><strong>Returns &amp; Refunds</strong></h2>
+            {% include "policies/_returns_body.html" with h_class='ispe-title' p_class='ispe-text' %}
           </div>
         </div>
       </div>

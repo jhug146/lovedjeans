@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
 from .. import utils as tools
 
@@ -16,7 +16,14 @@ def faq(request):
     return render(request, 'policies/faq.html')
 
 def refunds(request):
-    return render(request, 'policies/refunds.html')
+    # Returns and refunds are one merged policy page.
+    return redirect('returns', permanent=True)
+
+def privacy(request):
+    return render(request, 'policies/privacy.html')
+
+def about(request):
+    return render(request, 'policies/about.html')
 
 def contact(request):
     return render(request, 'policies/contact.html')

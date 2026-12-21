@@ -143,16 +143,17 @@
       <div class='footer-vertical-list'>
         <a href="{% url 'faq' %}" class='footer-link'>FAQ</a>
         <a href="{% url 'shipping' %}" class='footer-link'>Shipping</a>
-        <a href="{% url 'returns' %}" class='footer-link'>Returns</a>
+        <a href="{% url 'returns' %}" class='footer-link'>Returns &amp; Refunds</a>
         <a href="{% url 'sizings' %}" class='footer-link'>Sizing</a>
       </div>
     </div>
     <div id='footer-info'>
       <h4>Information</h4>
       <div class='footer-vertical-list'>
-        <a href="{% url 'terms' %}" class='footer-link'>Terms Of Service</a>
+        <a href="{% url 'about' %}" class='footer-link'>About Us</a>
         <a href="{% url 'contact' %}" class='footer-link'>Contact Us</a>
-        <a href="{% url 'refunds' %}" class='footer-link'>Refund Policy</a>
+        <a href="{% url 'terms' %}" class='footer-link'>Terms Of Service</a>
+        <a href="{% url 'privacy' %}" class='footer-link'>Privacy Policy</a>
       </div>
     </div>
     <div id='footer-categories'>
@@ -176,6 +177,7 @@
         <a href="{% url 'items' %}?br=HUGO BOSS" class='footer-link'>HUGO BOSS</a>
       </div>
     </div>
+    <p id='footer-business'>{{ business.trading_name }} is a trading name of {{ business.company_name }}, registered in England and Wales, company no. {{ business.company_number }}. {{ business.address }}. Email: <a href="mailto:{{ business.email }}">{{ business.email }}</a></p>
   </footer>
 </body>
 </html>

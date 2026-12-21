@@ -125,6 +125,13 @@ class Jean(models.Model):
         else:
             return ""
     @property
+    def is_new(self):
+        return (self.ebayCondition or "").strip().lower().startswith("new")
+    @property
+    def condition_note(self):
+        note = (self.condition1 or "").strip()
+        return "" if note.lower() in ("", "none") else note
+    @property
     def page_title(self):
         page_title = f"{self.gender} {self.model} {self.measuredSize} - Lovedjeans"
         return page_title

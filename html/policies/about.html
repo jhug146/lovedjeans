@@ -1,0 +1,25 @@
+{% extends "base-template.html" %}
+
+{% block title %}
+<title>Lovedjeans - About Us</title>
+{% endblock %}
+
+{% block main %}
+<div id='policy-main'>
+  <h1>About Lovedjeans</h1>
+  <p>Lovedjeans sells pre-loved designer jeans from brands such as Diesel, G-Star, Replay, Levi's, Nudie and HUGO BOSS. Over the last 10 years we've sold more than 50,000 pairs.</p>
+
+  <h3>Every pair is checked by hand</h3>
+  <p>We inspect every pair ourselves to make sure it's genuine and to note its condition honestly. Any wear or marks are described in the listing and shown in the photos.</p>
+
+  <h3>Every pair is measured by hand</h3>
+  <p>Jeans shrink, stretch and get altered, and labels aren't always right. That's why we measure every pair and list it by its real size, with the tag size shown too. See our <a class='text-link' href="{% url 'sizings' %}">sizing guide</a> to find your fit.</p>
+
+  <h3>Better for the planet</h3>
+  <p>Buying pre-loved keeps good denim in use and out of landfill. Most of our stock is used, and some is new with tags. Every listing shows its condition clearly.</p>
+
+  <h3>Who we are</h3>
+  <p>{{ business.trading_name }} is a trading name of {{ business.company_name }}, based in Finmere, Buckinghamshire. We post every order ourselves, the same day if you order before 2pm on a weekday.</p>
+  <p>Questions? <a class='text-link' href="{% url 'contact' %}">Get in touch</a>.</p>
+</div>
+{% endblock %}
