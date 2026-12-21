@@ -3,4 +3,4 @@ from .tools import SHIPPING_COSTS, SHIPPING_NAMES, ADMINS, HOST_URL, IMAGES_URL,
 from .queries import get_cart, get_recommended_items, get_analytic_data, get_order_data, get_stock_data, is_deleter_running
 from .email import sale, question
 from .payment import CreateOrder, CaptureOrder
-from .images import save_images, download_images, delete_folder, get_images
+from .images import save_images, download_images, delete_folder, keep_only_first_image, get_images

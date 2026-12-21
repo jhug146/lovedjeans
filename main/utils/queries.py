@@ -1,5 +1,6 @@
 import json
 import os
+import subprocess
 
 from django.db.models import Q
 
@@ -98,7 +99,10 @@ def get_stock_data():
 
 def is_deleter_running():
     try:
-        result = os.system("pgrep -f \"^bash ./deleter.sh$\" > /dev/null 2>&1")
-        return result == 0
+        result = subprocess.run(
+            ["systemctl", "is-active", "--quiet", "lovedjeans-deleter"],
+            timeout=5,
+        )
+        return result.returncode == 0
     except Exception:
         return False
