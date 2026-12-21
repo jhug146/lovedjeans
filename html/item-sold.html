@@ -1,0 +1,32 @@
+{% extends "base-template.html" %}
+
+{% block title %}
+<title>This item has sold - Loved Jeans</title>
+{% endblock %}
+
+{% block extra_head %}
+<meta name="robots" content="noindex">
+{% endblock %}
+
+{% block main %}
+<div id='main-item-div'>
+  <div id='more-items-div'>
+    <h2>Sorry, this pair has sold</h2>
+    <p>Every pair we sell is one of a kind, so this one won't be back. Here are some similar jeans you might like:</p>
+    <div id='more-items'>
+    {% for item in more_items %}
+      <div class='more-items-box'>
+        <a href="{% url 'item' sku=item.sku %}">
+          <img class='product-image' alt='This image could not be displayed' src="https://www.lovedjeans.co.uk/{{ item.image_title|first }}">
+        </a>
+        <a class="title-jquery" href="{% url 'item' sku=item.sku %}">
+          <h3 class='product-title'>{{ item.title }}</h3>
+        </a>
+        <p class='more-items-price'><i>&pound;{{ item.price }}</i></p>
+      </div>
+    {% endfor %}
+    </div>
+    <p><a href="{% url 'items' %}{% if gender %}?gen={{ gender }}{% endif %}">Browse all {% if gender == 'women' %}women's {% elif gender == 'men' %}men's {% endif %}jeans</a></p>
+  </div>
+</div>
+{% endblock %}

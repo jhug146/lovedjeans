@@ -100,7 +100,7 @@ def item(request, sku):
         try:
             current_item = models.Jean.objects.get(sku=sku)
         except models.Jean.DoesNotExist:
-            raise Http404('This item no longer exists')
+            return sold_item(request, sku)
         skus = []
         for item in request.session.get('cart', []):
             skus.append(item['sku'])
@@ -111,6 +111,24 @@ def item(request, sku):
             'skus': skus
         }
         return render(request, 'item.html', context=context)
+
+def sold_item(request, sku):
+    """Page for an item that has sold (or never existed).
+
+    Returns 410 Gone rather than 404: search engines treat 410 as permanent and stop
+    re-crawling the page and its images much sooner. Visitors from old links get
+    similar live items instead of a dead end.
+    """
+    gender = ""
+    order = models.Orders.objects.filter(sku=sku).order_by("-sale_date").first()
+    if order:  # only website sales are recorded; eBay/Vinted sales leave no trace
+        title = order.title.lower()
+        gender = "women" if title.startswith("womens") else "men" if title.startswith("mens") else ""
+    suggestions = models.Jean.objects.filter(price__gt=0)
+    if gender:
+        suggestions = suggestions.filter(gender=gender)
+    context = {"more_items": suggestions.order_by("?")[:8], "gender": gender}
+    return render(request, "item-sold.html", context=context, status=410)
 
 @csrf_exempt
 def add_to_cart(request):

@@ -149,7 +149,7 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, 'staticfiles/')]
 SERVER_TYPE = "DEV"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECIRE =  True
+CSRF_COOKIE_SECURE = True
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
 # Errors: with DEBUG=False and no ADMINS, Django discards tracebacks by default.
