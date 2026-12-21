@@ -92,7 +92,7 @@ def sale(items, shipping, order_num):
     """
     for email, name in ADMINS:
         threading.Thread(target=_send_email, args=(html, "Item Sold On https://lovedjeans.co.uk", email, name)).start()
-    threading.Thread(target=_send_email, args=(html, "Loved Jeans - Thank You For Your Order", shipping['email'], shipping['firstname'])).start()
+    threading.Thread(target=_send_email, args=(html, "Lovedjeans - Thank You For Your Order", shipping['email'], shipping['firstname'])).start()
 
     for item in items:
         shipping_string = ""
