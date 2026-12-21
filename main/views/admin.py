@@ -39,6 +39,8 @@ def upload_image(request):
         user = authenticate(request, username=username, password=password)
         if (user is not None) and (username in APPROVED_USERS):
             login(request, user)
+            if models.Jean.objects.filter(sku=request.POST["sku"]).exists():
+                return HttpResponse("Failure - Item is a duplicate")
             url_mode = request.POST['urls']
             if url_mode == "file":
                 urls = tools.save_images(request.FILES, request.POST["sku"], request.POST["title"])
