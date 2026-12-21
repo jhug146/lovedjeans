@@ -40,4 +40,4 @@ urlpatterns = [
     path('get_csv_orders/', views.get_orders_csv),
     path('get_csv_stock/', views.get_stock_csv),
     path('is_deleter_running/', views.get_deleter_status)
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
