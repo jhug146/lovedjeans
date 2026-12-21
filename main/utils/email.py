@@ -1,11 +1,12 @@
 import os
 import time
 import threading
+from urllib.parse import quote
 import json
 import requests
 
 from .. import models
-from .tools import ADMINS, SHIPPING_NAMES, IMAGES_URL, get_shipping, cart_total, float_to_currency
+from .tools import ADMINS, SHIPPING_NAMES, IMAGES_URL, HOST_URL, get_shipping, cart_total, float_to_currency
 
 def _send_email(html, subject, email, name):
     headers = {
@@ -57,7 +58,7 @@ def sale(items, shipping, order_num):
     for item in items:
         item_model = models.Jean.objects.get(sku=item["sku"])
         title = item_model.title
-        main_image_url = f"{IMAGES_URL}{item['sku']}/{title.replace(' ', '-')}_0.jpg"
+        main_image_url = HOST_URL + quote(f"{IMAGES_URL}{item['sku']}/{title.replace(' ', '-')}_0.jpg")
         html += f"""
                 <div style='font-size:16px;height:120px;background-color:#133e72;color:white;padding:1vh;margin:0.3% 0'>
                     <!-- {item['sku']} -->
