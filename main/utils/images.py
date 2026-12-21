@@ -5,7 +5,7 @@ import urllib.request
 from PIL import Image
 
 from lovedjeans.settings import BASE_DIR
-from .tools import IMAGES_URL
+from .tools import IMAGES_URL, HOST_URL
 
 
 def save_images(images, sku, title):
@@ -71,8 +71,13 @@ def keep_only_first_image(path):
     os.utime(abs_path)  # mark the sale time for the 90-day prune
 
 def get_images(sku):
-    image_folder = os.path.join(BASE_DIR, pathlib.Path("static_files/media/product-images"), sku)
+    image_folder = os.path.join(BASE_DIR, pathlib.Path("staticfiles/media/product-images"), sku)
     images = []
-    for image in os.listdir(image_folder):
-        images.append(f"{IMAGES_URL}{sku}/{image}")
+    # Sort by the trailing image number so _0 comes first and _10 follows _9
+    def image_number(name):
+        stem = name.rsplit(".", 1)[0]
+        num = stem.rsplit("_", 1)[-1]
+        return (0, int(num)) if num.isdigit() else (1, name)
+    for image in sorted(os.listdir(image_folder), key=image_number):
+        images.append(f"{HOST_URL}{IMAGES_URL}{sku}/{image}")
     return ";".join(images)
