@@ -26,6 +26,8 @@ urlpatterns = [
     path('terms/', views.terms, name='terms'),
     path('faq/', views.faq, name='faq'),
     path('refunds/', views.refunds, name='refunds'),
+    path('privacy/', views.privacy, name='privacy'),
+    path('about/', views.about, name='about'),
     path('session/<key>', views.get_var, name='get_var'),
     path('upload_image/', views.upload_image),
     path('upload_item/', views.upload_item),
