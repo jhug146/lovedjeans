@@ -17,7 +17,7 @@
   "sku": "{{ item.sku|escapejs }}",
   "brand": {"@type": "Brand", "name": "{{ item.brand|escapejs }}"},
   {% if item.image_title %}"image": "https://www.lovedjeans.co.uk{{ item.image_title.0|escapejs }}",{% endif %}
-  "description": "{% if item.is_new %}New with tags{% else %}Used (pre-loved){% endif %} {{ item.brand|escapejs }} {{ item.model|escapejs }} jeans, measured size {{ item.measuredSize|escapejs }}.",
+  "description": "{% if item.is_new %}New with tags{% else %}Used (pre-loved){% endif %} {{ item.brand_and_model|escapejs }} jeans, measured size {{ item.measuredSize|escapejs }}.",
   "offers": {
     "@type": "Offer",
     "url": "https://www.lovedjeans.co.uk{% url 'item' sku=item.sku %}",
@@ -84,7 +84,7 @@
           <h3 class='ispe-title'>Details:</h3>
           <ul>
             <li class='list1'>Mens/Womens:<span class='item-detail'>{{ item.gender }}</span></li>
-            <li class='list1'>Brand/Model:<span class='item-detail'>{{ item.brand }} {{ item.model }}</span></li>
+            <li class='list1'>Brand/Model:<span class='item-detail'>{{ item.brand_and_model }}</span></li>
             <li class='list1'>Style:<span class='item-detail'>{{ item.legStyle }}</span></li>
             <li class='list1'>Fly:<span class='item-detail'>{{ item.closure }}</span></li>
             <li class='list1'>Colour:<span class='item-detail'>{{ item.colour }}</span></li>
