@@ -106,7 +106,7 @@ window.addEventListener( "pageshow", function ( event ) {
                     <p class='product-title'>{{ item.title }}</p>
                   </a>
                   <button type='button' {% if item.sku in skus %}class='products-added'{% else %}class='products-button'{% endif %}>{% if item.sku in skus %}Added to Cart{% else %}Add to Cart{% endif %}</button>
-                  <p class='product-price'>£{{ item.price }}</p>
+                  <p class='product-price'>£{{ item.price|floatformat:2 }}</p>
                   <a href="{% url 'cart' %}" class='view-cart-hidden' {% if item.sku in skus %}style='display:block;text-decoration:underline'{% endif %}>View Cart</a>
                   <p class='hidden'>{{ item.sku }}</p>
                 </div>

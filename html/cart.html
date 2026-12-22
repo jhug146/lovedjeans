@@ -28,7 +28,7 @@
         </td>
         <td class='item-price-cell'>
           <div class='item-box-price-container'>
-            <p class='item-box-price'>£{{ item.price }}</p>
+            <p class='item-box-price'>£{{ item.price|floatformat:2 }}</p>
           </div>
         </td>         
         <td>
@@ -43,7 +43,7 @@
     <p id='cart-empty'>Your cart is currently empty</p>
     <a id='cart-empty-link' href="{% url 'items' %}">Click here to continue shopping</a>
   {% endif %}
-  {% if cart %}<h3 class='cart-title' id='cart-total-price'>Total: £{{total}}</h3>
+  {% if cart %}<h3 class='cart-title' id='cart-total-price'>Total: £{{ total|floatformat:2 }}</h3>
   <a id='proceed-checkout' href="{% url 'checkout' %}">Checkout</a>{% endif %}
 </div>
 {% load static %}

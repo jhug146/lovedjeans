@@ -261,7 +261,7 @@
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <div id='payment-div'>
       <div id='total-price'>
-        <p id='p-price' class='same-line'>Price: £{{ total }}</p>
+        <p id='p-price' class='same-line'>Price: £{{ total|floatformat:2 }}</p>
         <p id='p-postage' class='same-line'></p>
         <p id='p-total'></p>
       </div>

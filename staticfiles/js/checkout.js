@@ -41,7 +41,7 @@ $('img.remove-icon').click(function () {
                     total = total + price;
                 }
             }
-            $('#cart-total-price').text('Total: £' + round2dp(total).toString());
+            $('#cart-total-price').text('Total: £' + round2dp(total).toFixed(2));
             fix_checkout_display();
             if (rows.length === 3) {
                 $('#checkout-table').children().remove();
