@@ -1012,21 +1012,6 @@ a:visited {
     margin: 0;
     font-size: 2vh;
 }
-#next-page, #prev-page {
-    display: inline-block;
-    font-size: 3vh;
-    border: none;
-    color: black;
-    background-color: white;
-    cursor: pointer;
-    padding: 0 0.9vh;
-}
-#next-page {
-    float: right;
-}
-#next-page:hover, #prev-page:hover {
-    color:rgb(216, 39, 54)
-}
 #proceed-payment {
     background-color: rgb(216, 39, 54);
     font-size: 3vh;
@@ -1202,11 +1187,6 @@ a:visited {
 }
 #page-buttons {
     height: 10vh
-}
-#next-page, #prev-page {
-    width: 6%;
-    padding: 0 2%;
-    color: black;
 }
 #purchase-title {
     font-size: 5vw
@@ -1984,18 +1964,6 @@ div#total-price p {
     display: inline-block;
     width: 100%;
 }
-#next-page, #prev-page {
-    display: inline;
-    font-size: 1vw;
-    border: none;
-    color: black;
-    background-color: white;
-    cursor: pointer;
-    padding: 0 0.5vw;
-}
-#next-page:hover, #prev-page:hover {
-    color:rgb(216, 39, 54)
-}
 #page-buttons {
     background-color: white;
     display: block;
@@ -2477,4 +2445,51 @@ div#total-price p {
 #footer-business a {
     color: #333;
     text-decoration: underline;
+}
+
+/* Page buttons on the items page, all screen sizes */
+#items-page-main #page-buttons {
+    height: auto;
+}
+#items-page-main #page-buttons-div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 12px;
+}
+#items-page-main #page-display {
+    width: auto;
+    margin: 0 20px;
+}
+#next-page, #prev-page {
+    width: max(40px, 2.8vw);
+    height: max(40px, 2.8vw);
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    color: #133e72;
+    background-color: white;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.15s, color 0.15s;
+}
+#next-page svg, #prev-page svg {
+    display: block;
+    width: 55%;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#next-page:hover:enabled, #prev-page:hover:enabled {
+    color: white;
+    background-color: #133e72;
+}
+#next-page:disabled, #prev-page:disabled {
+    opacity: 0.3;
+    cursor: default;
 }
