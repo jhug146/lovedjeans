@@ -2796,6 +2796,12 @@ p {
     height: 56px;
     padding: 0 14px;
 }
+#header-mobile .header-checkout-image {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+}
 #header-mobile .checkout-display {
     position: static;
     width: auto;
