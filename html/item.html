@@ -6,6 +6,8 @@
 
 {% block meta_description %}{{ item.search_summary }}{% endblock %}
 
+{% block canonical %}<link rel="canonical" href="https://www.lovedjeans.co.uk{% url 'item' sku=item.sku %}">{% endblock %}
+
 {% block extra_head %}
 <script type="application/ld+json">
 {

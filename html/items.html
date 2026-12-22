@@ -1,5 +1,7 @@
 {% extends "base-template.html" %}
 
+{% block canonical %}<link rel="canonical" href="https://www.lovedjeans.co.uk{{ canonical_path }}">{% endblock %}
+
 {% block extra_head %}
 <script>
 window.addEventListener( "pageshow", function ( event ) {

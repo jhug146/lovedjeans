@@ -8,7 +8,7 @@ from .. import thumbnails
 from .. import utils as tools
 from .constants import CART_MAX_SIZE
 import json, logging, simplejson
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 thumbnail_log = logging.getLogger("main.thumbnail")
 
@@ -33,6 +33,22 @@ def checkout(request):
         'total': tools.cart_total(cart)
     }
     return render(request, 'checkout.html', context=context)
+
+def canonical_items_path(request, page):
+    """The main address for a filtered list, so search engines treat its sorted versions as one page.
+
+    Filters are kept, always in the same order. Sorting, page 1 and anything unknown are dropped.
+    """
+    params = []
+    for name in ("gen", "br", "ws", "il", "st", "col", "con", "cl"):
+        allowed = ("men", "women") if name == "gen" else models.FormValues.selectors[name]
+        params += [(name, value) for value in allowed if value in request.GET.getlist(name)]
+    search = request.GET.get("search", "").strip()
+    if search:
+        params.append(("search", search))
+    if page > 1:
+        params.append(("pg", page))
+    return request.path + ("?" + urlencode(params) if params else "")
 
 def items(request, t1="", t2="", t3="", t4="", t5=""):
     #Converts requests from Facebook links that have /collections/ and then all the item specifics into normal requests
@@ -89,7 +105,8 @@ def items(request, t1="", t2="", t3="", t4="", t5=""):
         'skus': skus,
         'form_values': form_values,
         'gender': gender,
-        'brand': brand
+        'brand': brand,
+        'canonical_path': canonical_items_path(request, page)
     }
     context.update(csrf(request))
     return render(request, 'items.html', context)

@@ -16,6 +16,7 @@
   <link rel="stylesheet" type="text/css" href="{% static 'css/main-style.css' %}">
   <link rel="shortcut icon" type="image/png" href="{% static 'favicon.png' %}"/>
   {% block title %}{% endblock %}
+  {% block canonical %}<link rel="canonical" href="https://www.lovedjeans.co.uk{{ request.path }}">{% endblock %}
   {% block extra_head %}{% endblock %}
 </head>
 <body id='home-body'>
