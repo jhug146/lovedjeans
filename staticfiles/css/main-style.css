@@ -207,12 +207,6 @@ main {
 #side-form input:not(.bubble-button) {
     margin-left: 3vw;
 }
-#buyer-info *{
-    width: 75%;
-    margin: 1vh 0 1vh 12.5%;
-    font-size: 2.5vh;
-    line-height: 2.5vh;
-}
 #postcode-input {
     float: left;
     display: block;
@@ -479,31 +473,6 @@ main {
     height: 5vh;
     line-height: 5vh;
     text-align: center;
-}
-.shipping-option {
-    width: 100%;
-    margin: 0.2vh 0;
-    padding: 2% 0;
-    border: 1px solid black;
-    cursor: pointer;
-    display: inline-block;
-    justify-content: center;
-    position: relative;
-}
-.shipping-option input {
-    width: 4%;
-    display: block;
-    position: absolute;
-    top: 50%;
-    left: 5%;
-}
-.shipping-option p {
-    font-size: 2.5vh;
-    width: 100%;
-    display: block;
-    cursor: pointer;
-    text-align: center;
-    color: black;
 }
 .products-button {
     background-color: #133e72;
@@ -1076,7 +1045,7 @@ a:visited {
 #footer h4,.header-box, #checkout-display, #proceed-checkout, #policy-main p, .ispe-title, #contact-form label, #contact-form input, #cart-empty {
     font-size: 1.4vw !important;
 }
-#page-display, #buyer-info input, #buyer-info select, .list1, .ispe-text, .spe-list li, .product-title {
+#page-display, .list1, .ispe-text, .spe-list li, .product-title {
     font-size: 1.2vw !important;
 }
 #footer a, .product-title, #side-form label, #sort-choice, #checkout-region-select, .product-price i, .product-price, .t, .sub-title-text  {
@@ -1084,9 +1053,6 @@ a:visited {
 }
 #checkout-form h3, #proceed-payment, #purchase-price, .contact-title  {
     font-size: 1.8vw !important;
-}
-.shipping-option p {
-    font-size: 0.9vw !important;
 }
 .view-cart-hidden {
     font-size: 0.75vw !important;
@@ -1152,7 +1118,7 @@ a:visited {
 .footer-link {
     font-size: 1.5vw !important;
 }
-#cart-empty, #cart-empty-link, #page-display, .spe-list *, #proceed-checkout, .item-box-title, #buyer-info *, #checkout-region-select, .shipping-option p, #side-form label {
+#cart-empty, #cart-empty-link, #page-display, .spe-list *, #proceed-checkout, .item-box-title, #checkout-region-select, #side-form label {
     font-size: 2.5vw !important;
 }
 .product-container {
@@ -1630,7 +1596,6 @@ a.header-box:link:hover, a.header-box:visited:hover {
 #buyer-info {
     width: 40%;
     margin: 0 2.5% 0 30%;
-    height: 40vh;
     float: left;
     background-color: white;
 }
@@ -1638,7 +1603,7 @@ a.header-box:link:hover, a.header-box:visited:hover {
     background-color: white;
     margin: 3vh 25%;
     width: 50%;
-    height: 25vh;
+    min-height: 25vh;
     display: block;
     overflow: auto;
 }
@@ -1648,32 +1613,6 @@ a.header-box:link:hover, a.header-box:visited:hover {
     display: block;
     padding: 0.3vw;
     font-size: 0.8vw;
-}
-div.shipping-option {
-    width: 95%;
-    height: 2vh;
-    padding: 2% 0;
-    border: 1px solid black;
-    margin: 0.2vh auto;
-    cursor: pointer;
-}
-div.shipping-option input {
-    width: 5%;
-    display: inline-block;
-    margin: 0;
-}
-div.shipping-option p {
-    font-size: 0.8vw;
-    display: inline-block;
-    margin: 0 1.25%;
-    cursor: pointer;
-    text-align: center;
-}
-.shipping-option p:first-of-type{
-    width: 40%;
-}
-.shipping-option p:nth-last-child(-n+2) {
-    width: 20%;
 }
 div#total-price {
     width: 50%;
@@ -1696,17 +1635,6 @@ div#total-price p {
     display: block;
     margin: 3vh 30%;
     height: 5vh;
-}
-#buyer-info input, #buyer-info select {
-    width: 40%;
-    height: 3vh;
-    margin: 2vh 5%;
-    font-size: 0.8vw;
-    padding: 0;
-    border: 0;
-    float: left;
-    color: #5e5e5e;
-    box-shadow: 0 0 0 1px #5e5e5e;
 }
 #postcode-search {
     background-color: rgb(216, 39, 54);
@@ -2196,7 +2124,6 @@ p {
 #postcode-select-div {
     display: block;
     width: 27.5%;
-    height: 40vh;
     float: left;
 }
 #postcode-select {
@@ -2640,3 +2567,141 @@ p {
 }
 }
 
+/* Address form at checkout, all screen sizes */
+#buyer-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    box-sizing: border-box;
+    padding: 24px;
+}
+#buyer-info input, #buyer-info select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background-color: white;
+    color: black;
+    font-size: 16px;
+}
+#checkout-region-select {
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background-color: white;
+    color: black;
+    font-size: 16px !important;
+}
+@media only screen and (max-width: 799px) {
+#buyer-info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 0 5vw;
+}
+}
+
+/* Delivery options at checkout, all screen sizes */
+#checkout-shipping {
+    padding: 0 16px 16px 16px;
+}
+.shipping-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    padding: 14px 16px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.shipping-option:hover {
+    border-color: #133e72;
+}
+.shipping-option input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+.shipping-option p {
+    margin: 0;
+    font-size: 16px;
+}
+.shipping-option p:first-of-type {
+    flex: 1;
+}
+/* Fixed widths, so the prices line up from one option to the next */
+.shipping-option p:nth-of-type(2) {
+    flex: 0 0 60px;
+    font-weight: bold;
+}
+.shipping-option p:last-of-type {
+    flex: 0 0 195px;
+}
+@media only screen and (max-width: 799px) {
+.shipping-option {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+.shipping-option p:last-of-type {
+    flex-basis: 100%;
+    box-sizing: border-box;
+    padding-left: 30px;
+    font-size: 14px;
+}
+}
+
+/* Order total and payment button at checkout, all screen sizes */
+#payment-div {
+    float: none;
+    clear: both;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-sizing: border-box;
+    width: 50%;
+    margin: 24px auto;
+    padding: 20px 24px;
+    background-color: white;
+}
+#payment-div #total-price {
+    flex: 1;
+    width: auto;
+    margin: 0;
+}
+#payment-div #total-price p {
+    float: none;
+    width: auto;
+    margin: 0 0 8px 0;
+    color: black;
+    text-align: left;
+    font-size: max(19px, 1.3vw) !important;
+}
+#payment-div #total-price #p-total {
+    margin: 10px 0 0 0;
+    font-size: max(25px, 1.75vw) !important;
+    font-weight: bold;
+}
+#payment-div #proceed-payment {
+    width: auto;
+    margin: 0;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: max(19px, 1.3vw) !important;
+}
+#payment-div #proceed-payment:hover {
+    background-color: #b71f2d;
+}
+@media only screen and (max-width: 799px) {
+#payment-div {
+    flex-direction: column;
+    align-items: stretch;
+    width: 96vw;
+}
+}
