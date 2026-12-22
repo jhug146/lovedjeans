@@ -149,7 +149,8 @@ class Jean(models.Model):
         return reverse("thumbnail", kwargs={"sku": self.sku})
     @property
     def is_new(self):
-        return (self.ebayCondition or "").strip().lower().startswith("new")
+        condition = (self.ebayCondition or "").strip().lower()
+        return condition.startswith("new") or condition == "1000"  # 1000 is eBay's code for new with tags
     @property
     def page_title(self):
         page_title = f"{self.gender} {self.model} {self.measuredSize} - Lovedjeans"
