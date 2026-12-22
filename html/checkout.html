@@ -394,7 +394,7 @@ function shipping_select(option) {
   })
   change_postage(option);
   $(".shipping-option").on("click", function(e) {
-    change_postage(0);
+    change_postage(option);
   });
 }
 $(document).ready(function() {
