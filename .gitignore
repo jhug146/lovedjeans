@@ -1,6 +1,7 @@
 .env
 lovedjeansvenv
 staticfiles/media/product-images
+staticfiles/media/thumbnails
 lovedjeans/__pycache__
 main/__pycache__
 main/migrations/__pycache__

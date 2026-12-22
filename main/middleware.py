@@ -5,7 +5,7 @@ from . import models
 
 analytics_log = logging.getLogger("main.analytics")
 
-NO_RECORD = ("session/", "_cart", "upload_", "lookup_", "get_", "delete_", "_payment", "analytics/", "favicon", "jsonws", "_ignition")
+NO_RECORD = ("session/", "_cart", "upload_", "lookup_", "get_", "delete_", "_payment", "analytics/", "favicon", "jsonws", "_ignition", "thumbnail/")
 
 def analytics(get_response):
 

@@ -95,11 +95,12 @@ window.addEventListener( "pageshow", function ( event ) {
           </div>
           <div id="products-list">
             {% if results %}
+              {# The top 6 load first. The rest wait until they are close to being scrolled into view #}
               {% for item in results %}
                 <div class="product-container" id='pc-{{ item.sku }}'>
                   <a href="{% url 'item' sku=item.sku %}">
                     {% load static %}
-                    <img class='product-image' alt='This image could not be displayed' src="http://www.lovedjeans.co.uk/{{ item.image_title|first}}">
+                    <img class='product-image' alt='This image could not be displayed' src="{{ item.thumbnail }}" {% if forloop.counter <= 6 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
                   </a>
                   <a class="title-jquery" href="{% url 'item' sku=item.sku %}">
                     <p class='product-title'>{{ item.title }}</p>

@@ -5,6 +5,7 @@ from django.contrib.auth import authenticate, login
 from django.utils import timezone
 
 from .. import models
+from .. import thumbnails
 from .. import utils as tools
 from .constants import APPROVED_USERS
 import json, datetime, io, csv, logging
@@ -96,6 +97,11 @@ def upload_item(request):
                 upload_log.exception("upload_item failed for sku=%s item=%s", sku, raw_item[:4000])
                 # Keep the 500 status so the upload script treats it as a failure, as before.
                 return HttpResponse(f"Failure - {type(e).__name__}: {e}", status=500)
+            try:
+                thumbnails.create(new_item.sku, new_item.main_photo_path)
+            except Exception:
+                # The item is saved, so this isn't a failed upload. The copy is made on first view instead.
+                upload_log.exception("Could not make a small photo for sku=%s", new_item.sku)
             return HttpResponse("Success")
     return HttpResponse("Failure")
 

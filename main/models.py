@@ -1,4 +1,7 @@
+from django.conf import settings
 from django.db import models
+from django.urls import reverse
+from . import thumbnails
 import uuid, re, json, os
 
 
@@ -133,6 +136,17 @@ class Jean(models.Model):
             return [("/staticfiles/media/product-images/" + self.sku + "/" + self.title + "_" + str(i) + ".jpg").replace(" ","-") for i in range(image_num)]
         else:
             return ""
+    @property
+    def main_photo_path(self):
+        """Where the first photo is on disk, or "" if the item has none."""
+        images = self.image_title
+        return os.path.join(settings.BASE_DIR, images[0].lstrip("/")) if images else ""
+    @property
+    def thumbnail(self):
+        """Address of the small main photo: the saved copy, or the page that makes it on first view."""
+        if thumbnails.is_ready(self.sku, self.main_photo_path):
+            return f"{thumbnails.URL}{self.sku}.jpg"
+        return reverse("thumbnail", kwargs={"sku": self.sku})
     @property
     def is_new(self):
         return (self.ebayCondition or "").strip().lower().startswith("new")

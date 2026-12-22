@@ -1,12 +1,16 @@
 from django.shortcuts import render
-from django.http import Http404, HttpResponse, HttpResponseNotAllowed, HttpResponseRedirect
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseNotAllowed, HttpResponseRedirect
 from django.views.decorators.csrf import csrf_exempt
 from django.template.context_processors import csrf
 
 from .. import models
+from .. import thumbnails
 from .. import utils as tools
 from .constants import CART_MAX_SIZE
-import json, simplejson
+import json, logging, simplejson
+from urllib.parse import quote
+
+thumbnail_log = logging.getLogger("main.thumbnail")
 
 
 def index(request):
@@ -108,6 +112,20 @@ def item(request, sku):
         'skus': skus
     }
     return render(request, 'item.html', context=context)
+
+def thumbnail(request, sku):
+    """Makes the small copy of an item's main photo the first time it is viewed. Later views skip this."""
+    jean = models.Jean.objects.filter(sku=sku).first()
+    if not jean or not jean.main_photo_path:
+        raise Http404
+    try:
+        # jean.sku rather than sku: the database ignores upper/lower case, but file names don't
+        if not thumbnails.is_ready(jean.sku, jean.main_photo_path):
+            thumbnails.create(jean.sku, jean.main_photo_path)
+        return FileResponse(open(thumbnails.path_for(jean.sku), "rb"), content_type="image/jpeg")
+    except Exception:
+        thumbnail_log.exception("Could not make a small photo for %s", jean.sku)
+        return HttpResponseRedirect(quote(jean.image_title[0]))  # show the full size photo instead
 
 def sold_item(request, sku):
     """Page for an item that has sold (or never existed).
