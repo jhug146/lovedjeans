@@ -10,7 +10,7 @@
 
 {% block main %}
   {% load static %}
-  <img id='home-main-image' src="{% static 'media/home-main.jpg'%}">
+  <img id='home-main-image' alt="Loved Jeans: a row of folded pre-loved jeans" src="{% static 'media/home-main.jpg'%}">
   <div id='home-intro'>
     <h1>One of the largest collections of top quality pre-loved jeans in the world</h1>
     <ul>
@@ -26,20 +26,20 @@
         <div id='mens-shop'>
           <p class='shop-links-text'>Shop Mens</p>
           {% load static %}
-          <img id='mens-img' src="{% static 'media/mens_shop.jpg'%}">
+          <img id='mens-img' alt="Mens jeans" src="{% static 'media/mens_shop.jpg'%}">
         </div>
       </a>
       <a href="{% url 'items' %}?gen=women" class='shop-links'>
         <div id='womens-shop'>
           <p class='shop-links-text'>Shop Womens</p>
           {% load static %}
-          <img id='womens-img' src="{% static 'media/womens_shop.jpg'%}">
+          <img id='womens-img' alt="Womens jeans" src="{% static 'media/womens_shop.jpg'%}">
         </div>
       </a>
     </div>
   </div>
   {% load static %}
   <div id='brands-image-div'>
-    <img id='brands-list' src="{% static 'media/brands.jpg'%}">
+    <img id='brands-list' alt="Brands we sell: Tommy Hilfiger, Levi's, Diesel, SuperDry, Nudie, EDWIN, G-Star, Replay, HUGO BOSS, AllSaints and 7 For All Mankind" src="{% static 'media/brands.jpg'%}">
   </div>
 {% endblock %}
