@@ -2708,3 +2708,47 @@ p {
     width: 96vw;
 }
 }
+
+/* Items page cards on phones. They fit their contents, as fixed heights made long titles overlap
+   and left gaps under short ones */
+@media only screen and (max-width: 799px) {
+#products-list .product-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    height: auto !important;
+    padding-bottom: 18px;
+}
+#products-list .title-jquery {
+    flex: 0 0 100%;
+}
+#products-list .product-title {
+    height: auto;
+    margin: 14px 4vw;
+    font-size: 17px !important;
+    line-height: 1.35;
+}
+#products-list .products-button, #products-list .products-added {
+    float: none;
+    width: 45%;
+    height: 44px;
+    margin: 0 0 0 4vw;
+    padding: 0;
+    font-size: 16px !important;
+}
+#products-list .product-price {
+    float: none;
+    height: auto;
+    margin: 0 4vw 0 0;
+    font-size: 21px !important;
+}
+#products-list .view-cart-hidden {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 14px 4vw 0 4vw;
+    font-size: 16px !important;
+}
+}
