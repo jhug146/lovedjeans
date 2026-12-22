@@ -2313,6 +2313,8 @@ p {
     margin: 0 20px;
 }
 #next-page, #prev-page {
+    display: flex;
+    align-items: center;
     width: max(40px, 2.8vw);
     height: max(40px, 2.8vw);
     padding: 0;
@@ -2334,11 +2336,11 @@ p {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-#next-page:hover:enabled, #prev-page:hover:enabled {
+a#next-page:hover, a#prev-page:hover {
     color: white;
     background-color: #133e72;
 }
-#next-page:disabled, #prev-page:disabled {
+#next-page.page-arrow-off, #prev-page.page-arrow-off {
     opacity: 0.3;
     cursor: default;
 }

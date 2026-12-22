@@ -50,6 +50,12 @@ def canonical_items_path(request, page):
         params.append(("pg", page))
     return request.path + ("?" + urlencode(params) if params else "")
 
+def page_link(request, page):
+    """Address of another page of the same list, keeping the filters and sorting."""
+    params = request.GET.copy()
+    params["pg"] = page
+    return "?" + params.urlencode()
+
 def items(request, t1="", t2="", t3="", t4="", t5=""):
     #Converts requests from Facebook links that have /collections/ and then all the item specifics into normal requests
     data = {
@@ -102,6 +108,8 @@ def items(request, t1="", t2="", t3="", t4="", t5=""):
         'results_number': total,
         'page': page,
         'pages': pages,
+        'prev_url': page_link(request, page - 1) if page > 1 else '',
+        'next_url': page_link(request, page + 1) if page < pages else '',
         'skus': skus,
         'form_values': form_values,
         'list_name': ' '.join(names),
