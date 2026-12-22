@@ -657,7 +657,7 @@ a:visited {
     width: 96vw;
     position: relative;
     margin: 5vh 0;
-    padding: 0 2vw;
+    padding: 2vw 2vw 0 2vw;
     background-color: white;
     overflow: auto;
 }
@@ -1407,7 +1407,7 @@ div.product-container {
     width: 80%;
     color: black;
     text-align: center;
-    margin: 1.5vw auto 1.5vw auto;
+    margin: 1.5vw auto calc(1.5vw + 8px) auto;
     font-size: 1.6vw;
 }
 .sub-title {
