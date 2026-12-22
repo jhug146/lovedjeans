@@ -24,7 +24,7 @@ function round2dp(number) {
     return Math.round((number + Number.EPSILON) * 100) / 100
 }
 
-$('img.remove-icon').click(function () {
+$('.remove-icon').click(function () {
     $.post(
         '/remove_from_cart/', {
             'sku' : $(this).siblings('.hidden').text()

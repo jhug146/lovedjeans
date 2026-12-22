@@ -31,10 +31,9 @@
             <p class='item-box-price'>£{{ item.price|floatformat:2 }}</p>
           </div>
         </td>         
-        <td>
+        <td class='remove-cell'>
           <p class='hidden'>{{ item.sku }}</p>
-          {% load static %}
-          <img src="{% static 'media/remove.png' %}" class='remove-icon'> 
+          <button type='button' class='remove-icon' title='Remove' aria-label='Remove {{ item.title }}'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
         </td>
       </tr>
     {% endfor %}
@@ -43,9 +42,13 @@
     <p id='cart-empty'>Your cart is currently empty</p>
     <a id='cart-empty-link' href="{% url 'items' %}">Click here to continue shopping</a>
   {% endif %}
-  {% if cart %}<h3 class='cart-title' id='cart-total-price'>Total: £{{ total|floatformat:2 }}</h3>
-  <a id='proceed-checkout' href="{% url 'checkout' %}">Checkout</a>{% endif %}
+  {% if cart %}
+  <div id='cart-summary'>
+    <h3 class='cart-title' id='cart-total-price'>Total: £{{ total|floatformat:2 }}</h3>
+    <a id='proceed-checkout' href="{% url 'checkout' %}">Checkout</a>
+  </div>
+  {% endif %}
 </div>
 {% load static %}
-<script src="{% static 'js/checkout.js' %}"></script>
+<script src="{% static 'js/checkout.js' %}?v=2"></script>
 {% endblock %}

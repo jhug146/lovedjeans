@@ -234,9 +234,6 @@ main {
     margin: 3vh 0 3vh 20vw;
     font-size: 2.5vh;
 }
-.remove-icon {
-    width: 5vh;
-}
 #contact-form label {
     display: block;
 }
@@ -275,16 +272,6 @@ main {
     left: 10vw;
     top: 3.5vw;
     font-size: 3.5vw;
-}
-#proceed-checkout {
-    padding: 2.5vh;
-    background-color: rgb(216, 39, 54);
-    color: white;
-    margin: 0 auto;
-    display: block;
-    width: 25%;
-    text-align: center;
-    font-size: 2.5vh;
 }
 .item-box-image {
     height: 100%;
@@ -1441,9 +1428,6 @@ div.product-container {
     width: 100%;
     font-size: 1vw;
 }
-.remove-icon {
-    width: 2vw;
-}
 .product-price {
     padding: 2.5%;
     margin: 0 0 0 15%;
@@ -1733,16 +1717,6 @@ div#total-price p {
 }
 #mobile-search-form {
     display: none;
-}
-#proceed-checkout {
-    padding: 1vw;
-    background-color: rgb(216, 39, 54);
-    color: white;
-    margin: 0 auto;
-    display: block;
-    width: 10%;
-    text-align: center;
-    font-size: 1vw;
 }
 #more-jeans-container {
     height: 500px;
@@ -2592,5 +2566,64 @@ p {
 }
 #home-body:has(#checkout-main) > main {
     flex: 1 0 auto;
+}
+
+/* Cart total and remove buttons, all screen sizes */
+#cart-summary {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 28px;
+    margin: 32px 0;
+}
+#cart-total-price {
+    margin: 0;
+    font-size: max(22px, 1.6vw) !important;
+}
+#proceed-checkout {
+    padding: 14px 36px;
+    border-radius: 4px;
+    background-color: rgb(216, 39, 54);
+    color: white;
+    font-size: max(17px, 1.1vw) !important;
+}
+#proceed-checkout:hover {
+    background-color: #b71f2d;
+}
+@media only screen and (max-width: 799px) {
+#cart-summary {
+    justify-content: space-between;
+    margin: 24px 2.5vw;
+}
+}
+.remove-cell {
+    padding: 0 10px;
+    text-align: center;
+}
+.remove-icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+.remove-icon svg {
+    display: block;
+    width: 22px;
+    margin: auto;
+    fill: none;
+    stroke: #666;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.remove-icon:hover {
+    background-color: #fbe9eb;
+}
+.remove-icon:hover svg {
+    stroke: #d82736;
 }
 
