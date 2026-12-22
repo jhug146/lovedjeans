@@ -1,7 +1,7 @@
 import os
 import sys
 
-from paypalcheckoutsdk.orders import OrdersCreateRequest, OrdersCaptureRequest
+from paypalcheckoutsdk.orders import OrdersCreateRequest, OrdersCaptureRequest, OrdersGetRequest
 from paypalcheckoutsdk.core import PayPalHttpClient, LiveEnvironment
 
 from .. import models
@@ -129,8 +129,27 @@ class CreateOrder(PayPalClient):
       return request
 
 
+class PaymentDeclined(Exception):
+    """PayPal refused the payment, so the customer has definitely not been charged."""
+
+
 class CaptureOrder(PayPalClient):
-    def capture_order(self, order_id, debug=False):
+    def capture_order(self, order_id):
+      """Takes the payment and returns PayPal's capture (with its status and amount)."""
       request = OrdersCaptureRequest(order_id)
-      response = self.client.execute(request)
-      return response
+      request.prefer('return=representation')
+      try:
+          result = self.client.execute(request).result
+      except Exception as error:
+          # The payment may still have gone through, e.g. if the connection dropped before
+          # PayPal's reply arrived or this is a retry, so check before treating it as failed.
+          result = self.client.execute(OrdersGetRequest(order_id)).result
+          if result.status != "COMPLETED":
+              if getattr(error, "status_code", None) == 422:
+                  raise PaymentDeclined(str(error)) from error
+              raise error
+      capture = result.purchase_units[0].payments.captures[0]
+      # PENDING means PayPal has accepted the payment but is holding it, e.g. for review
+      if capture.status not in ("COMPLETED", "PENDING"):
+          raise PaymentDeclined(f"Capture status is {capture.status}")
+      return capture

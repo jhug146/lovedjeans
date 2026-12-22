@@ -14,7 +14,7 @@
   {% for item in cart %}
     <tr class='item-box' id='table-row-{{ item.sku }}'>
       <td class='item-image-cell'>
-        <div class='item-box-image-container'>      
+        <div class='item-box-image-container'>
           <img class='item-box-image' src="{{ item.image_title.0 }}" alt='This image could not be loaded'>
         </div>
       </td>
@@ -40,8 +40,28 @@
     <script src="https://www.paypal.com/sdk/js?client-id=ATqSTtYgmL3BEZrDpmwFYJVuSkTMyaAfzuhE_P840jCmv09ffgRWgLyxyLljngbNapn96ZhfmDCRUIWe&currency=GBP"></script>
     <div id="paypal-button-container"></div>
     <script>
-    var current_payment_id = "";
+    var payment_error = "";
     var paypal_buttons_made = false;
+    // If this throws, the PayPal onError handler below shows payment_error to the customer
+    async function post_payment(url, body, default_error) {
+        payment_error = default_error;
+        let res = await fetch(url, {
+            credentials: 'same-origin',
+            method: 'post',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: body
+        });
+        let data = await res.json();
+        if (!res.ok) {
+            payment_error = data.error || default_error;
+            throw new Error(payment_error);
+        }
+        payment_error = "";
+        return data;
+    }
     function make_paypal_buttons() {
         paypal_buttons_made = true;
         paypal.Buttons({
@@ -49,42 +69,16 @@
           createOrder: function(data, actions) {
             let body = "{{ details }}".replace(/&quot;/g, '"');
             if (body) {
-              return fetch(
-                  "{% url 'make_payment' %}", 
-                  {
-                    mode: 'cors',
-                    credentials: 'same-origin',
-                    method: 'post',
-                    headers: {
-                      'Content-Type': 'application/json',
-                      'X-CSRFToken': '{{ csrf_token }}'
-                    },
-                    body: body
-                })
-                .then(res => res.json())
-                .then(function(res) {
-                  current_payment_id = res;
-                  return res;
-                });
+              return post_payment("{% url 'make_payment' %}", body,
+                "Sorry, we could not start your payment. You have not been charged. Please try again.");
             } else {
               return null;
             }
           },
           onApprove: function(data, actions) {
-            let info = "{{ details }}".replace(/&quot;/g, '"');
-            body = JSON.stringify({
-                paymentID: current_payment_id,
-                payerID:   data.payerID,
-                orderID:   data.orderID,
-                info:      info
-            });
-            return fetch("{% url 'execute_payment' %}", {
-              body: body,
-              method: "post",
-              headers: {
-                'X-CSRFToken': '{{ csrf_token }}'
-              }
-            }).then(res => res.text())
+            let body = JSON.stringify({ orderID: data.orderID });
+            return post_payment("{% url 'execute_payment' %}", body,
+              "Sorry, we could not confirm your payment. Please contact us before trying again.")
             .then(function(res) {
               let form = document.createElement("form");
               document.body.appendChild(form);
@@ -94,7 +88,7 @@
               let input = document.createElement("input");
               input.type = "hidden";
               input.name = "details";
-              input.value = res;
+              input.value = JSON.stringify(res);
 
               let csrf_input = document.createElement("input");
               csrf_input.type = "hidden";
@@ -108,6 +102,13 @@
           },
           onCancel: function(data, actions) {
             console.log("Payment cancelled")
+          },
+          onError: function(err) {
+            console.error(err);
+            if (payment_error) {
+              alert(payment_error);
+              payment_error = "";
+            }
           }
         }).render('#paypal-button-container');
     }

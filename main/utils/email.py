@@ -1,6 +1,7 @@
 import os
 import time
 import threading
+from html import escape
 from urllib.parse import quote
 import json
 import requests
@@ -34,7 +35,25 @@ def _send_email(html, subject, email, name):
         headers = headers
     )
 
-def sale(items, shipping, order_num):
+def order_shipping_string(shipping):
+    return ",".join([*shipping.values(), SHIPPING_NAMES[shipping['method']]])
+
+def record_sale(jeans, shipping):
+    for jean in jeans:
+        models.Orders.objects.create(
+            shipping = order_shipping_string(shipping),
+            title = jean.title,
+            sku = jean.sku
+        )
+        # Deletes by id. Deleting by sku would make MySQL scan, and wait on, rows locked by other buyers
+        jean.delete()
+
+def alert_admins(subject, message):
+    html = f"<html><body><pre style='white-space:pre-wrap'>{escape(message)}</pre></body></html>"
+    for email, name in ADMINS:
+        threading.Thread(target=_send_email, args=(html, subject, email, name)).start()
+
+def send_sale_emails(items, shipping, order_num, payment_pending=False):
     shipping_full = SHIPPING_NAMES[shipping['method']]
     postage = get_shipping(shipping['method'], items)
     address_parts = (shipping['address1'], shipping['address2'], shipping['address3'], shipping['address4'])
@@ -56,8 +75,7 @@ def sale(items, shipping, order_num):
         <div id='items-div'>
     """
     for item in items:
-        item_model = models.Jean.objects.get(sku=item["sku"])
-        title = item_model.title
+        title = item["title"]
         main_image_url = HOST_URL + quote(f"{IMAGES_URL}{item['sku']}/{title.replace(' ', '-')}_0.jpg")
         html += f"""
                 <div style='font-size:16px;height:120px;background-color:#133e72;color:white;padding:1vh;margin:0.3% 0'>
@@ -90,24 +108,12 @@ def sale(items, shipping, order_num):
         </div>
         </div></body></html>
     """
+    admin_subject = "Item Sold On https://lovedjeans.co.uk"
+    if payment_pending:
+        admin_subject = "PAYMENT PENDING, CHECK PAYPAL BEFORE SHIPPING - " + admin_subject
     for email, name in ADMINS:
-        threading.Thread(target=_send_email, args=(html, "Item Sold On https://lovedjeans.co.uk", email, name)).start()
+        threading.Thread(target=_send_email, args=(html, admin_subject, email, name)).start()
     threading.Thread(target=_send_email, args=(html, "Lovedjeans - Thank You For Your Order", shipping['email'], shipping['firstname'])).start()
-
-    for item in items:
-        shipping_string = ""
-        for detail in shipping.values():
-            shipping_string += detail + ","
-        shipping_string += SHIPPING_NAMES[shipping['method']]
-        new_order = models.Orders(
-            shipping = shipping_string,
-            title = item['title'],
-            sku = item['sku']
-        )
-        new_order.save()
-
-    for item in items:
-        models.Jean.objects.filter(sku=item['sku']).delete()
 
 
 def question(request):
