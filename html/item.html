@@ -99,7 +99,7 @@
             <li class='list1'>Outside Leg:<span class='item-detail'>{{ item.outsideLeg }} in</span></li>
           </ul>
           <h3 class='ispe-title'>Condition:</h3>
-          <ul id='condition-list'>{% if item.condition1 != ' ' and item.condition1 != 'None' and item.condition1 != 'none' and item.condition1 %}<li class='list1'>{{ item.condition1 }}</li>{% endif %}{% if item.condition2 != ' ' and item.condition2 != 'None' and item.condition2 != 'none' and item.condition2 %}<li class='list1'>{{ item.condition2 }}</li>{% endif %}{% if item.condition3 != ' ' and item.condition3 != 'None' and item.condition3 != 'none' and item.condition3 %}<li class='list1'>{{ item.condition3 }}</li>{% endif %}</ul>
+          <ul id='condition-list'>{% if not item.is_new %}<li class='list1'>Used (pre-loved)</li>{% endif %}{% if item.condition1 != ' ' and item.condition1 != 'None' and item.condition1 != 'none' and item.condition1 %}<li class='list1'>{{ item.condition1 }}</li>{% endif %}{% if item.condition2 != ' ' and item.condition2 != 'None' and item.condition2 != 'none' and item.condition2 %}<li class='list1'>{{ item.condition2 }}</li>{% endif %}{% if item.condition3 != ' ' and item.condition3 != 'None' and item.condition3 != 'none' and item.condition3 %}<li class='list1'>{{ item.condition3 }}</li>{% endif %}</ul>
         </div>
         <div class='spe-list' id='siz-list' style='display:none'>
           <p class='ispe-text'>At Lovedjeans we know how hard it is to buy well fitting jeans, especially online. So to make sure that the jeans you buy will fit you we measure every pair of jeans and we list them as this size. 
