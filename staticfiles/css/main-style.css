@@ -2380,12 +2380,6 @@ p {
     color: white;
     text-decoration: underline;
 }
-#purchase-condition {
-    color: black;
-    text-align: center;
-    font-size: 15px;
-    margin: 0 4% 1vh 4%;
-}
 #footer-business {
     clear: both;
     color: #333;

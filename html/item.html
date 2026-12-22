@@ -45,7 +45,6 @@
         </div>
         <div id='purchase-buttons'>
           <p id='purchase-price'>£{{ item.price|floatformat:2 }}</p>
-          <p id='purchase-condition'><strong>Condition:</strong> {% if item.is_new %}New with tags{% else %}Used (pre-loved){% if item.condition_note %} – {{ item.condition_note }}{% endif %}{% endif %}</p>
           <button {% if item.sku in skus %}id='added-to-cart'{% else %}id='add-to-cart'{% endif %}>{% if item.sku in skus %}Added to Cart{% else %}Add to Cart{% endif %}</button>
           <a href="{% url 'cart' %}" id='view-cart-item' class='view-cart-hidden' {% if item.sku in skus %}style="display: block"{% endif %}>View Cart</a>
           <button id='buy-it-now'>Buy it Now</button>
