@@ -61,9 +61,8 @@ def items(request, t1="", t2="", t3="", t4="", t5=""):
         if param in req:
             vals[param] = req[param]
 
-    results,total = models.Jean.objects.search(vals)
-    page = (req['pg'][0]) if ('pg' in req) else ("1")
-    pages = total // 45 + 1
+    # Use the validated page number: the raw 'pg' value must never reach the template's script
+    results, total, page, pages = models.Jean.objects.search(vals)
     form_values = models.FormValues(request.GET)
 
     brand = gender = ""

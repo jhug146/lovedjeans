@@ -19,6 +19,7 @@ class SearchManager(models.Manager):
         "ord": "rnd"
     }
     NUMERIC_FIELDS = ('size', 'insideLeg')
+    PAGE_SIZE = 45
 
     def search(self, parameters):
         for param in self.DEFAULTS.keys():
@@ -44,7 +45,7 @@ class SearchManager(models.Manager):
             values = parameters[param]
             if values and field in self.NUMERIC_FIELDS:
                 # Ignore non-numeric values (bad links, injection scans) instead of crashing.
-                values = [v for v in values if str(v).strip().isdigit()]
+                values = [v for v in values if str(v).strip().isdecimal()]
             if values:
                 qs = qs.filter(**{f"{field}__in": values})
 
@@ -60,11 +61,12 @@ class SearchManager(models.Manager):
             page = int(parameters['pg'][0])
         except (ValueError, IndexError):
             page = 1
-        page = max(page, 1)  # negative/zero pages would crash the queryset slice
 
         total = qs.count()
-        items = list(qs[45*(page-1):45*page])
-        return items, total
+        pages = max((total + self.PAGE_SIZE - 1) // self.PAGE_SIZE, 1)
+        page = min(max(page, 1), pages)  # out of range pages would crash the query
+        items = list(qs[self.PAGE_SIZE*(page-1):self.PAGE_SIZE*page])
+        return items, total, page, pages
 
 
 class Orders(models.Model):

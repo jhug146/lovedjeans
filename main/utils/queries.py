@@ -13,8 +13,10 @@ def get_cart(request):
     cart = request.session.get("cart", [])
     items = []
     for item in cart:
-        if item.get("price") and models.Jean.objects.filter(sku=item["sku"]).exists():
-            items.append(item)
+        jean = models.Jean.objects.filter(sku=item["sku"]).first()
+        if jean:
+            # Always show the current price, as that is what PayPal charges
+            items.append({"title": jean.title, "price": str(jean.price), "sku": jean.sku})
     return items
 
 def get_recommended_items(gender, size, sku):

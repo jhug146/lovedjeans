@@ -35,8 +35,13 @@ def payment(request):
     # Opened directly (bot, refresh, back button): there are no checkout details to pay for.
     return redirect("checkout")
 
+def from_payment_page(request):
+    # Some browsers and privacy extensions strip the referrer, so a missing one is allowed.
+    # Django's CSRF middleware is what actually blocks requests from other sites.
+    return request.META.get("HTTP_REFERER", "") in ("", WEBSITE_URL + "/", WEBSITE_URL + "/payment/")
+
 def make_payment(request):
-    if request.method == "POST" and request.META["HTTP_REFERER"] == WEBSITE_URL + "/payment/":
+    if request.method == "POST" and from_payment_page(request):
         try:
             content = json.loads(request.body)
         except json.JSONDecodeError:
@@ -51,7 +56,7 @@ def make_payment(request):
 
 def execute_payment(request):
     ID_START = 27091
-    if (request.method == "POST") and (request.META["HTTP_REFERER"] == WEBSITE_URL + "/payment/"):
+    if request.method == "POST" and from_payment_page(request):
         try:
             body = json.loads(request.body.decode("utf-8"))
             dict_info = body['info'].replace("&quot;", '"')
