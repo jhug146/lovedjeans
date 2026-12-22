@@ -857,7 +857,7 @@ a:visited {
 #payment-info {
     background-color: white;
     width: 96vw;
-    margin: 10vh 2vw;
+    margin: 10vh 2vw 24px 2vw;
 }
 #header-mobile {
     width: 100%;
