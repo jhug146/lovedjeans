@@ -193,14 +193,10 @@ const item_images = JSON.parse("{{ item.image_title }}".replaceAll("&#x27;",'"')
 var current_image = 0;
 function add_to_cart(obj, just_add) {
   let main_box = obj.parents('div').parents('div').parents('div');
-  let price = main_box.children('div#imgs-container').children('div#purchase-buttons').children('p#purchase-price').text().substr(1);
-  let title =  main_box.children('h2#purchase-title').text();
   let sku = main_box.children('p.hidden').text();
   $.post(
       '/add_to_cart/',
       {
-          'price': price,
-          'title': title,
           'sku': sku
       },
       function () {

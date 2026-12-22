@@ -22,14 +22,10 @@ $("#search-input").on("keypress", function (e) {
 $('button.products-button').click(function (e) {
     e.preventDefault();
 
-    let price = $(this).siblings('.product-price').text().substr(1);
-    let title = $(this).siblings('.title-jquery').children('h3').text();
     let sku = $(this).siblings('.hidden').text();
     $.post(
         '/add_to_cart/',
         {
-            'price': price,
-            'title': title,
             'sku': sku
         },
         function (raw_data) {

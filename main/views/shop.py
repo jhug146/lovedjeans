@@ -52,31 +52,28 @@ def items(request, t1="", t2="", t3="", t4="", t5=""):
         joined_params = "&".join(red_params)
         return HttpResponseRedirect(f"/items/?{joined_params}")
 
-    if request.method == 'GET':
-        vals = {}
-        req = dict(request.GET)
-        for param in ('gen','ws','il','br','st','col','cl','con','search','pg','ord'):
-            if param in req:
-                vals[param] = req[param]
+    if request.method not in ('GET', 'HEAD'):
+        return HttpResponseNotAllowed(['GET', 'HEAD'])
 
-        results,total = models.Jean.objects.search(vals)
-        page = (req['pg'][0]) if ('pg' in req) else ("1")
-        pages = total // 45 + 1
-        form_values = models.FormValues(request.GET)
+    vals = {}
+    req = dict(request.GET)
+    for param in ('gen','ws','il','br','st','col','cl','con','search','pg','ord'):
+        if param in req:
+            vals[param] = req[param]
 
-        brand = gender = ""
-        if "gen" in request.GET:
-            if "women" in request.GET["gen"]:
-                gender = request.GET["gen"].replace("women", "Womens")
-            else:
-                gender = request.GET["gen"].replace("men", "Mens")
-        if "br" in request.GET:
-            brand = request.GET["br"]
-    else:
-        gender = ""
-        brand = ""
-        results = []
-        form_values = models.FormValues({})
+    results,total = models.Jean.objects.search(vals)
+    page = (req['pg'][0]) if ('pg' in req) else ("1")
+    pages = total // 45 + 1
+    form_values = models.FormValues(request.GET)
+
+    brand = gender = ""
+    if "gen" in request.GET:
+        if "women" in request.GET["gen"]:
+            gender = request.GET["gen"].replace("women", "Womens")
+        else:
+            gender = request.GET["gen"].replace("men", "Mens")
+    if "br" in request.GET:
+        brand = request.GET["br"]
 
     skus = []
     for item in request.session.get('cart', []):
@@ -96,21 +93,23 @@ def items(request, t1="", t2="", t3="", t4="", t5=""):
     return render(request, 'items.html', context)
 
 def item(request, sku):
-    if request.method == 'GET':
-        try:
-            current_item = models.Jean.objects.get(sku=sku)
-        except models.Jean.DoesNotExist:
-            return sold_item(request, sku)
-        skus = []
-        for item in request.session.get('cart', []):
-            skus.append(item['sku'])
-        more_items = tools.get_recommended_items(current_item.gender, current_item.measuredSize, current_item.sku)
-        context = {
-            'more_items': more_items,
-            'item': current_item,
-            'skus': skus
-        }
-        return render(request, 'item.html', context=context)
+    if request.method not in ('GET', 'HEAD'):
+        return HttpResponseNotAllowed(['GET', 'HEAD'])
+
+    try:
+        current_item = models.Jean.objects.get(sku=sku)
+    except models.Jean.DoesNotExist:
+        return sold_item(request, sku)
+    skus = []
+    for item in request.session.get('cart', []):
+        skus.append(item['sku'])
+    more_items = tools.get_recommended_items(current_item.gender, current_item.measuredSize, current_item.sku)
+    context = {
+        'more_items': more_items,
+        'item': current_item,
+        'skus': skus
+    }
+    return render(request, 'item.html', context=context)
 
 def sold_item(request, sku):
     """Page for an item that has sold (or never existed).
@@ -134,26 +133,28 @@ def sold_item(request, sku):
 def add_to_cart(request):
     if not tools.is_ajax(request) or not request.method=='POST':
         return HttpResponseNotAllowed(['POST'])
-    to_add = {
-        'title': request.POST['title'],
-        'price': request.POST['price'],
-        'sku': request.POST['sku']
-    }
+    sku = request.POST['sku']
     session_cart = tools.get_cart(request)
     full = False
     for item in session_cart:
-        if item['sku'] == to_add['sku']:
+        if item['sku'] == sku:
             break
     else:
-        if len(session_cart) < CART_MAX_SIZE and models.Jean.objects.filter(sku=to_add["sku"]).exists():
-            session_cart.append(to_add)
+        jean = models.Jean.objects.filter(sku=sku).first()
+        if len(session_cart) < CART_MAX_SIZE and jean:
+            # Title and price come from the database, never from the browser
+            session_cart.append({
+                'title': jean.title,
+                'price': str(jean.price),
+                'sku': jean.sku
+            })
         else:
             full = True
     request.session['cart'] = session_cart
     request.session['amount'] = str(len(session_cart))
     request.session['total'] = tools.cart_total(session_cart)
     return HttpResponse(json.dumps({
-        "SKU": to_add['sku'],
+        "SKU": sku,
         "full":  full
     }))
 
