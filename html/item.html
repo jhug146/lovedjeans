@@ -51,7 +51,7 @@
           {% for img in item.image_title %}<div class='small-img-div'><img src='{{ img }}' class='small-img'></div>{% endfor %}
         </div>
         <div id='purchase-buttons'>
-          <p id='purchase-price'>£{{ item.price }}</p>
+          <p id='purchase-price'>£{{ item.price|floatformat:2 }}</p>
           <p id='purchase-condition'><strong>Condition:</strong> {% if item.is_new %}New with tags{% else %}Used (pre-loved){% if item.condition_note %} – {{ item.condition_note }}{% endif %}{% endif %}</p>
           <button {% if item.sku in skus %}id='added-to-cart'{% else %}id='add-to-cart'{% endif %}>{% if item.sku in skus %}Added to Cart{% else %}Add to Cart{% endif %}</button>
           <a href="{% url 'cart' %}" id='view-cart-item' class='view-cart-hidden' {% if item.sku in skus %}style="display: block"{% endif %}>View Cart</a>
@@ -175,12 +175,12 @@
       <div class='more-items-box'>
         <a href="{% url 'item' sku=item.sku %}">
           {% load static %}
-          <img class='product-image' alt='This image could not be displayed' src="https://www.lovedjeans.co.uk/{{ item.image_title|first }}">
+          <img class='product-image' alt='This image could not be displayed' src="{{ item.thumbnail }}" loading="lazy">
         </a>
         <a class="title-jquery" href="{% url 'item' sku=item.sku %}">
           <h3 class='product-title'>{{ item.title }}</h3>
         </a>
-        <p class='more-items-price'><i>£{{ item.price }}</i></p>
+        <p class='more-items-price'><i>£{{ item.price|floatformat:2 }}</i></p>
       </div>
     {% endfor %}
     </div>

@@ -1127,9 +1127,6 @@ a:visited {
 #purchase-title {
     font-size: 2vw !important;
 }
-#more-items {
-    height: 40vh !important;
-}
 #imlist {
     width: 70% !important;
 }
@@ -1590,32 +1587,35 @@ a.header-box:link:hover, a.header-box:visited:hover {
     float: left;
 }
 #more-items-div {
-    margin-top: 10vh;
+    margin: 10vh 0;
     display: block;
-    height: 75vh;
 }
 #more-items {
     background-color: white;
-    height: 50vh;
     width: 80%;
     margin: 1vh 10%;
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     color: black;
 }
 #more-items-div h2 {
     font-size: 1.6vw;
     text-align: center;
 }
+.more-items-box .product-title {
+    font-size: max(15px, 1vw) !important;
+}
 .more-items-price {
-    font-size: 0.8vw;
-    margin-left: 2%;
+    font-size: max(17px, 1.1vw) !important;
+    margin: auto 2% 1vw 2%;
     color: black;
 }
 .more-items-box {
     width: 24%;
     margin: 0 0.5%;
-    height: 100%;
-    float: left;
+    display: flex;
+    flex-direction: column;
 }
 #pmain {
     height: 100%;

@@ -17,12 +17,12 @@
     {% for item in more_items %}
       <div class='more-items-box'>
         <a href="{% url 'item' sku=item.sku %}">
-          <img class='product-image' alt='This image could not be displayed' src="https://www.lovedjeans.co.uk/{{ item.image_title|first }}">
+          <img class='product-image' alt='This image could not be displayed' src="{{ item.thumbnail }}" loading="lazy">
         </a>
         <a class="title-jquery" href="{% url 'item' sku=item.sku %}">
           <h3 class='product-title'>{{ item.title }}</h3>
         </a>
-        <p class='more-items-price'><i>&pound;{{ item.price }}</i></p>
+        <p class='more-items-price'><i>&pound;{{ item.price|floatformat:2 }}</i></p>
       </div>
     {% endfor %}
     </div>
