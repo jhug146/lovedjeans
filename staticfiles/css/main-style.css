@@ -630,18 +630,25 @@ main {
     margin: 2vh 2vw;
 }
 .sub-title {
-    float: left;
     width: 100%;
     margin: 0;
-    background-color: white;
-    border: thin #5e5e5e solid;
-    padding: 1.5% 2%;
+    cursor: pointer;
+    background-color: #133e72;
+    border: 1px solid #ccc;
+    padding: 12px 0;
+    border-radius: 4px 4px 0 0;
 }
-.sub-title-text{
-    font-size: 3vh;
-    color: black;
+.sub-title.active {
+    background-color: white;
+    border-bottom-color: white;
+}
+.sub-title-text {
+    font-size: clamp(11px, 3.4vw, 18px);
     text-align: center;
     margin: 0;
+}
+.sub-title.active .sub-title-text {
+    color: #133e72;
 }
 a:link {
     color: black;
@@ -654,35 +661,47 @@ a:visited {
 #main-image {
     width: 100%;
 }
-#item-specifics {
-    display: none;
-}
 #description {
     width: 96vw;
     padding: 0 2vw;
     position: relative;
 }
 #item-specifics-list {
+    display: flex;
     list-style-type: none;
     width: 100%;
     margin: 0;
     padding: 0;
 }
 #item-specifics-list li {
-    width: 50%;
-    float: left;
+    width: 25%;
 }
 .spe-list {
     background-color: white;
-    border: black solid;
-    border-width: 0 1px 1px 1px;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding: 1vw 4vw 4vw 4vw;
     display: block;
     overflow: auto;
 }
 .spe-list * {
-    margin-left: 2%;
     color: black;
-    font-size: 2.5vh;
+    font-size: 16px;
+}
+.spe-list p, .spe-list li {
+    line-height: 1.5;
+}
+.spe-list ul {
+    margin: 0.5em 0;
+    padding-left: 1.3em;
+}
+.spe-list .item-detail {
+    color: #133e72;
+    margin-left: 0.4em;
+}
+.spe-list .t {
+    font-size: 13px;
 }
 #pmain {
     height: 100%;
@@ -762,8 +781,12 @@ a:visited {
     height: 100%;
     margin: 2px;
 }
-.ispe-title {
-    font-size: 3vh;
+.spe-list .ispe-title, .spe-list .ispe-title * {
+    font-size: 19px;
+    color: #133e72;
+}
+.spe-list .ispe-title {
+    margin: 1.2em 0 0.5em 0;
 }
 #purchase-price {
     color: black;
