@@ -24,7 +24,7 @@
         <a class="title-jquery" href="{% url 'item' sku=item.sku %}">
           <h3 class='product-title'>{{ item.title }}</h3>
         </a>
-        <p class='more-items-price'><i>£{{ item.price|floatformat:2 }}</i></p>
+        <p class='more-items-price'>£{{ item.price|floatformat:2 }}</p>
       </div>
     {% endfor %}
     </div>
