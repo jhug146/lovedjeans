@@ -737,9 +737,6 @@ a:visited {
     border: solid 1px #133e72;
     color: #e5e5e5;   
 }
-.small-img {
-    width: 100%;
-}
 .wheel-button {  
     text-align: center;
     width: 100%;
@@ -863,14 +860,12 @@ a:visited {
     margin-left: 2.5%;
 }
 #small-imgs-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2vw;
+    align-items: start;
     width: 100%;
-    margin: 1vh 0;
-    display: inline-block;
-}
-.small-img-div {
-    width: 22.5%;
-    margin: 1% 1.25% 0 1.25%;
-    display: inline-block;
+    margin: 2vw 0;
 }
 .simg {
     width: 100%;
@@ -1489,16 +1484,22 @@ div.product-container {
     float: left;
     margin: 0;
     cursor: pointer;
-    background-color: #133272;
-    border: thin black solid;
+    background-color: #133e72;
+    border: 1px solid #ccc;
     padding: 1.5% 2%;
-    border-top-left-radius: 0.5vw;
-    border-top-right-radius: 0.5vw;
+    border-radius: 4px 4px 0 0;
 }
-.sub-title-text{
-    font-size: 0.75vw;
+.sub-title.active {
+    background-color: white;
+    border-bottom-color: white;
+}
+.sub-title-text {
+    font-size: max(11px, 0.95vw);
     text-align: center;
     margin: 0;
+}
+.sub-title.active .sub-title-text {
+    color: #133e72;
 }
 a:link, a:visited{
     color: black;
@@ -1533,24 +1534,21 @@ a.header-box:link:hover, a.header-box:visited:hover {
     height: 100%;
     float: left;
 }
-#item-description {
-    border-bottom: none;
-    background-color: white;
-}
-#item-description h5 {
-    color: black;
-}
 .spe-list {
-    border: black solid;
-    border-width: 0 1px 1px 1px;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding: 0.5vw 1.5vw 1.5vw 1.5vw;
     display: block;
     overflow: auto;
 }
-.spe-list * {
-    margin-left: 2%;
+.spe-list p, .spe-list li {
+    font-size: max(14px, 1vw);
+    line-height: 1.5;
 }
-.spe-list li {
-    font-size: 1vw;
+.spe-list ul {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
 }
 #main-item-div {
     display: inline-block;
@@ -1572,8 +1570,8 @@ a.header-box:link:hover, a.header-box:visited:hover {
 }
 #more-items {
     background-color: white;
-    width: 80%;
-    margin: 1vh 10%;
+    width: 70%;
+    margin: 1vh 15%;
     padding: 1vw;
     box-sizing: border-box;
     display: flex;
@@ -1647,15 +1645,6 @@ a.header-box:link:hover, a.header-box:visited:hover {
 .wheel-scroll:hover {
     border: solid 1px #133e72;
     color: #e5e5e5;   
-}
-.small-img {
-    width: 100%;
-    height: 100%;
-    float: left;
-}
-.small-img-div {
-    width: 16.65%;
-    float: left;
 }
 .wheel-button {  
     border: none;
@@ -1787,20 +1776,19 @@ div#total-price p {
     margin: 2px;
 }
 .item-detail {
-    color: #1780ff;
+    color: #133e72;
+    margin-left: 0.4em;
 }
 .ispe-text {
     color: black;
 }
 .ispe-title {
-    font-size: 1.6vw;
-    color: black;
+    font-size: max(16px, 1.2vw);
+    color: #133e72;
+    margin: 1.2em 0 0.5em 0;
 }
-#des-list li,p {
+p {
     font-size: 1vw;
-}
-#des-list h3 { 
-    font-size: 1.2vw;
 }
 #purchase-buttons {
     width: 100%;
@@ -1888,10 +1876,13 @@ div#total-price p {
     margin-left: 2.5%;
 }
 #small-imgs-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.6vw;
+    align-items: start;
     width: 100%;
-    height: 100%;
+    margin: 0.6vw 0 0 0;
     float: left;
-    margin: 0;
 }
 .simg {
     width: 100%;
@@ -2491,4 +2482,20 @@ div#total-price p {
 #next-page:disabled, #prev-page:disabled {
     opacity: 0.3;
     cursor: default;
+}
+
+/* Small photos on the item page, all screen sizes. The border stops white backgrounds merging */
+.small-img-div {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+.small-img-div:hover {
+    border-color: #133e72;
+}
+.small-img {
+    display: block;
+    width: 100%;
 }

@@ -1,18 +1,7 @@
 $(document).ready(function() {
     $("#item-specifics-list").children("li").on("click", function() {
-        console.log($("#item-specifics-list").children("li"))
-        $("#item-specifics-list").children("li").each(function() {
-            $(this).children("button").css({
-                "border-bottom": "thin solid black",
-                "background-color": "#133e72",
-            });
-            $(this).children("button").children("h5").css("color", "white");
-        });
-        $(this).children("button").css({
-            "background-color": "white",
-            "border-bottom": "none"
-        })
-        $(this).children("button").children("h5").css("color", "black");
+        $("#item-specifics-list .sub-title").removeClass("active");
+        $(this).children("button").addClass("active");
         $(".spe-list").css("display", "none");
         let category = $(this).children("button").children("h5").text().substr(0,3).toLowerCase();
         $("#" + category + "-list").css("display", "block");
