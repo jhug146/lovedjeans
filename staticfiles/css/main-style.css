@@ -2569,3 +2569,11 @@ p {
     line-height: 44px;
 }
 }
+
+/* Bold labels in the description tab, e.g. "Style:". The condition list has no labels, so it stays normal */
+#des-list ul:not(#condition-list) .list1 {
+    font-weight: bold;
+}
+#des-list .list1 .item-detail {
+    font-weight: normal;
+}
