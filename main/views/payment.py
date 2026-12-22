@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
@@ -32,6 +32,8 @@ def payment(request):
             "cart": items
         }
         return render(request, "payment.html", context=context)
+    # Opened directly (bot, refresh, back button): there are no checkout details to pay for.
+    return redirect("checkout")
 
 def make_payment(request):
     if request.method == "POST" and request.META["HTTP_REFERER"] == WEBSITE_URL + "/payment/":
