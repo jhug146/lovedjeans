@@ -52,7 +52,7 @@ header {
 }
 #cart-empty-link {
     text-decoration: underline;
-    margin-bottom: 60vh;
+    margin-bottom: 5vh;
 }
 #policy-main *:not(#contact-submit) {
     color: black;
@@ -2027,7 +2027,7 @@ p {
 }
 #checkout-main {
     width: 80%;
-    margin: 0 10% 40vh 10%;
+    margin: 0 10% 5vh 10%;
 }
 #checkout-table td,th {
     border: #e5e5e5 1px solid;
@@ -2583,3 +2583,14 @@ p {
 #policy-main h2 ~ p, #policy-main h3 ~ p {
     padding-left: 12px;
 }
+
+/* Keeps the footer at the bottom of the screen when the cart is short, without a fixed gap */
+#home-body:has(#checkout-main) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+#home-body:has(#checkout-main) > main {
+    flex: 1 0 auto;
+}
+
