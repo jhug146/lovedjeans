@@ -166,8 +166,16 @@ class Jean(models.Model):
         return f"{self.title}. {condition}. £{self.price:.2f} with free UK delivery."
     @property
     def page_title(self):
-        page_title = f"{self.gender} {self.model} {self.measuredSize} - Lovedjeans"
-        return page_title
+        """Kept to about 60 characters, as search engines cut off longer ones."""
+        gender = {"men": "Mens", "women": "Womens"}.get(self.gender.lower(), self.gender)
+        page_title = f"{gender} {self.brand_and_model} {self.legStyle} {self.colour} Jeans {self.measuredSize}"
+        return self.title if "#N/A" in page_title else page_title  # failed spreadsheet lookups
+    @property
+    def brand_and_model(self):
+        """Most model names already start with the brand."""
+        if self.model.lower().startswith(self.brand.lower()):
+            return self.model
+        return f"{self.brand} {self.model}"
     class Meta:
         db_table = 'products'
 

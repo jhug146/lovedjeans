@@ -84,14 +84,14 @@ def items(request, t1="", t2="", t3="", t4="", t5=""):
     results, total, page, pages = models.Jean.objects.search(vals)
     form_values = models.FormValues(request.GET)
 
-    brand = gender = ""
-    if "gen" in request.GET:
-        if "women" in request.GET["gen"]:
-            gender = request.GET["gen"].replace("women", "Womens")
-        else:
-            gender = request.GET["gen"].replace("men", "Mens")
-    if "br" in request.GET:
-        brand = request.GET["br"]
+    # Named in the title when the list is for just one gender or brand
+    genders = [g for g in ("men", "women") if g in request.GET.getlist("gen")]
+    brands = [b for b in models.FormValues.selectors["br"] if b in request.GET.getlist("br")]
+    names = []
+    if len(genders) == 1:
+        names.append({"men": "Mens", "women": "Womens"}[genders[0]])
+    if len(brands) == 1:
+        names.append("Levi's" if brands[0] == "Levis" else brands[0])
 
     skus = []
     for item in request.session.get('cart', []):
@@ -104,8 +104,7 @@ def items(request, t1="", t2="", t3="", t4="", t5=""):
         'pages': pages,
         'skus': skus,
         'form_values': form_values,
-        'gender': gender,
-        'brand': brand,
+        'list_name': ' '.join(names),
         'canonical_path': canonical_items_path(request, page)
     }
     context.update(csrf(request))

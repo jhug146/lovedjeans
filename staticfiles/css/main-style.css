@@ -2890,3 +2890,14 @@ header {
     padding-left: 2vw;
 }
 }
+
+/* Headings for search engines and screen readers that aren't shown on the page */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

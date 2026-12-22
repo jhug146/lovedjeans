@@ -15,11 +15,12 @@ window.addEventListener( "pageshow", function ( event ) {
 {% endblock %}
 
 {% block title %}
-<title>Lovedjeans - {{ gender }} {{ brand }} Jeans</title>
+<title>{% if list_name %}{{ list_name }} Jeans, Pre-loved{% else %}Pre-loved Designer Jeans{% endif %} | Lovedjeans</title>
 {% endblock %}
 
 {% block main %}
 <div id='items-page-main'>
+  <h1 class='visually-hidden'>{% if list_name %}Pre-loved {{ list_name }} Jeans{% else %}Pre-loved Designer Jeans{% endif %}</h1>
   <div id='left-col'></div>
   <div id='main-col'>
     <div id='main-view'>
