@@ -619,7 +619,7 @@ main {
     margin: 0;
 }
 .sub-title.active .sub-title-text {
-    color: #133e72;
+    color: black;
 }
 a:link {
     color: black;
@@ -754,7 +754,7 @@ a:visited {
 }
 .spe-list .ispe-title, .spe-list .ispe-title * {
     font-size: 19px;
-    color: #133e72;
+    color: black;
 }
 .spe-list .ispe-title {
     margin: 1.2em 0 0.5em 0;
@@ -1463,7 +1463,7 @@ div.product-container {
 }
 #purchase-title {
     width: 80%;
-    color: #133e72;
+    color: black;
     text-align: center;
     margin: 1.5vw auto 1.5vw auto;
     font-size: 1.6vw;
@@ -1489,7 +1489,7 @@ div.product-container {
     margin: 0;
 }
 .sub-title.active .sub-title-text {
-    color: #133e72;
+    color: black;
 }
 a:link, a:visited{
     color: black;
@@ -1772,7 +1772,7 @@ div#total-price p {
 }
 .ispe-title {
     font-size: max(16px, 1.2vw);
-    color: #133e72;
+    color: black;
     margin: 1.2em 0 0.5em 0;
 }
 p {
@@ -2463,12 +2463,15 @@ p {
     width: 100%;
 }
 
-/* Titles: dark blue on white backgrounds, white on blue ones */
+/* Titles: black on white backgrounds, white on blue ones */
 #more-items-div {
     background-color: white;
 }
 #more-items-div h2, #more-items .product-title {
-    color: #133e72;
+    color: black;
+}
+#more-items .product-title {
+    font-weight: normal;
 }
 #more-items-div > p {
     color: black;
