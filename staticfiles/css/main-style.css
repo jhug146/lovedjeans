@@ -955,8 +955,9 @@ a:visited {
 }
 #more-items-div {
     margin-top: 10vh;
-    width: 96vw;
-    padding: 0 2vw;
+    box-sizing: border-box;
+    width: 100vw;
+    padding: 1px 4vw;
 }
 #more-items {
     width: 100%;
@@ -966,8 +967,11 @@ a:visited {
 }
 .more-items-box {
     width: 100%;
+    box-sizing: border-box;
     overflow: hidden;
     background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
     margin: 3vh 0;
 }
 .more-items-box .product-title {
@@ -1551,15 +1555,12 @@ a.header-box:link:hover, a.header-box:visited:hover {
     float: left;
 }
 #more-items-div {
-    margin: 10vh 0;
-    display: block;
+    width: 70%;
+    margin: 10vh 15%;
+    padding: 1px 1vw 1vw 1vw;
+    box-sizing: border-box;
 }
 #more-items {
-    background-color: white;
-    width: 70%;
-    margin: 1vh 15%;
-    padding: 1vw;
-    box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -2463,8 +2464,19 @@ p {
 }
 
 /* Titles: dark blue on white backgrounds, white on blue ones */
-#more-items .product-title {
+#more-items-div {
+    background-color: white;
+}
+#more-items-div h2, #more-items .product-title {
     color: #133e72;
+}
+#more-items-div > p {
+    color: black;
+    text-align: center;
+}
+#more-items-div > p a {
+    color: #133e72;
+    text-decoration: underline;
 }
 
 /* Search box on the items page, all screen sizes */
