@@ -922,8 +922,6 @@ a:visited {
     box-sizing: border-box;
     overflow: hidden;
     background-color: white;
-    border: 1px solid #ccc;
-    border-radius: 4px;
     margin: 3vh 0;
 }
 .more-items-box .product-title {
