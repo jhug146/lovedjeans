@@ -2321,22 +2321,27 @@ div#total-price p {
 #image-left, #image-right {
     position: absolute;
     top: 50%;
-    width: 2.5vw;
-    height: 2.5vw;
+    transform: translateY(-50%);
+    width: max(40px, 2.8vw);
+    height: max(40px, 2.8vw);
+    padding: 0;
     border-radius: 50%;
-    font-size: 1.8vw;
     border: none;
-    opacity: 0.4;
     cursor: pointer;
-    color: white;
-    background-color: #133e72;
-    text-align: center;
-    line-height: 2.5vw;
-    -moz-user-select: -moz-none;
-    -khtml-user-select: none;
-    -webkit-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
+    color: #133e72;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.15s, color 0.15s;
+}
+#image-left svg, #image-right svg {
+    display: block;
+    width: 55%;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 #image-left {
     left: 0.5vw;
@@ -2345,7 +2350,8 @@ div#total-price p {
     right: 0.5vw;
 }
 #image-left:hover, #image-right:hover {
-    opacity: 1;
+    color: white;
+    background-color: #133e72;
 }
 #payment-done-main h2 {
     display: block;

@@ -35,19 +35,14 @@ function move_image(amount) {
         $("#main-image").attr("src", item_images[new_image]);
         current_image = new_image;
     }
-    if (new_image === 0) {
-        $("#image-left").css("display","none");
-        $("#image-right").css("display","block")
-    } else if (new_image === (item_images.length - 1)) {
-        $("#image-right").css("display","none");
-        $("#image-left").css("display","block")
-    } else {
-        $("#image-right,#image-left").css("display","block");
-    }
+    $("#image-left").css("display", current_image > 0 ? "block" : "none");
+    $("#image-right").css("display", current_image < item_images.length - 1 ? "block" : "none");
 }
 $(".small-img-div").on("click", function () {
     let image = $(this).children("img").attr("src");
     $("#main-image").attr("src", image);
+    current_image = $(this).index();
+    move_image(0);
 });
 $('#image-left').on("click", function() {
     move_image(-1);
@@ -67,7 +62,7 @@ $(document).ready(function () {
     move_image(0);
 })
 $(window).resize(function () {
-    check_device();
+    move_image(0);
 })
 $("#search-input").on("keypress", function (e) {
     if (e.which === 13) {
