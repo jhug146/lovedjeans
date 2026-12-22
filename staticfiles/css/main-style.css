@@ -2577,3 +2577,11 @@ p {
 #des-list .list1 .item-detail {
     font-weight: normal;
 }
+
+/* The policy pages give every element a margin, which must not include line breaks */
+#policy-main br {
+    margin: 0 !important;
+}
+.return-address {
+    line-height: 1.3;
+}
