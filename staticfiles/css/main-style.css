@@ -2752,3 +2752,71 @@ p {
     font-size: 16px !important;
 }
 }
+
+/* Phone header: menu button on the left, cart on the right */
+@media only screen and (max-width: 799px) {
+#header-div {
+    height: 56px !important;
+}
+#header-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#header-mobile svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: #133e72;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#header-dropdown {
+    position: static;
+}
+#header-mobile #header-dropdown-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px !important;
+    height: 56px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+#header-mobile .header-checkout-link {
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    height: 56px;
+    padding: 0 14px;
+}
+#header-mobile .checkout-display {
+    position: static;
+    width: auto;
+    margin: 0;
+    font-size: 16px !important;
+}
+header {
+    position: relative;
+}
+#header-mobile .header-dropdown-content {
+    top: 56px;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+}
+#header-mobile .header-dropdown-content a {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    border-top: 1px solid #e5e5e5;
+    font-size: 18px !important;
+}
+}

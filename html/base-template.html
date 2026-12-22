@@ -48,8 +48,7 @@
       </ul>
       <div id='header-mobile'>
         <div id='header-dropdown'>
-          {% load static %}
-          <img id='header-dropdown-button' src="{% static 'media/header_icon.png' %}">
+          <button type='button' id='header-dropdown-button' aria-label='Menu' aria-expanded='false'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
           <div class='header-dropdown-content'>
             <a href="{% url 'index' %}">Home</a>
             <a href="{% url 'items' %}?gen=men">Mens</a>
@@ -59,9 +58,8 @@
             <a href="{% url 'shipping' %}">Shipping</a>
           </div>
         </div>
-        <a class='header-checkout-link' href="{% url 'cart' %}">
-          {% load static %}
-          <div class='header-checkout-image'></div><p class='checkout-display'></p>
+        <a class='header-checkout-link' aria-label='Cart' href="{% url 'cart' %}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 10h19l-2 10h-15zM7 10l4-6M17 10l-4-6M9 13.5v3M12 13.5v3M15 13.5v3"/></svg><p class='checkout-display'></p>
         </a>
       </div>
     </div>
