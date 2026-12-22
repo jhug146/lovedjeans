@@ -25,7 +25,27 @@
     "price": "{{ item.price|floatformat:2 }}",
     "availability": "https://schema.org/InStock",
     "itemCondition": "{% if item.is_new %}https://schema.org/NewCondition{% else %}https://schema.org/UsedCondition{% endif %}",
-    "seller": {"@type": "Organization", "name": "{{ business.trading_name }}"}
+    "seller": {"@type": "Organization", "name": "{{ business.trading_name }}"},
+    {# Keep these in step with the shipping and returns pages #}
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {"@type": "MonetaryAmount", "value": "0.00", "currency": "GBP"},
+      "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "GB"},
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY"},
+        "transitTime": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 3, "unitCode": "DAY"}
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+    }
   }
 }
 </script>
