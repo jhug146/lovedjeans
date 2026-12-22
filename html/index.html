@@ -4,14 +4,21 @@
 <title>Lovedjeans - Pre-loved Designer Jeans</title>
 {% endblock %}
 
+{% block extra_head %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap">
+{% endblock %}
+
 {% block main %}
   {% load static %}
   <img id='home-main-image' src="{% static 'media/home-main.jpg'%}">
-  {% load static %}
-  <img id='main-sub-heading' src="{% static 'media/sub_heading.jpg'%}">
   <div id='home-intro'>
-    <h1>Pre-loved designer jeans</h1>
-    <p>Used and new-with-tags jeans from Diesel, G-Star, Replay, Levi's and more. Every pair is hand-checked to make sure it's genuine and hand-measured, so you know exactly what you're getting. Free UK delivery, and same-day dispatch on weekday orders placed before 2pm. <a href="{% url 'about' %}">About us</a></p>
+    <h1>One of the largest collections of top quality pre-loved jeans in the world</h1>
+    <ul>
+      <li>Free UK shipping</li>
+      <li>Worldwide delivery</li>
+      <li>Hassle free returns</li>
+      <li>Same day dispatch</li>
+    </ul>
   </div>
   <div id='main-main'>
     <div id='gender-shops'>
