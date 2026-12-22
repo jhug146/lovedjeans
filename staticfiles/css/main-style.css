@@ -2522,3 +2522,50 @@ p {
     color: black;
     font-size: 16px;
 }
+
+/* Sort button on the items page, all screen sizes */
+#items-page-main #top-bar-search {
+    height: 32px !important;
+}
+#items-page-main #results-number {
+    margin: 0;
+    line-height: 32px;
+    white-space: nowrap;
+}
+#items-page-main #sort-choice {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    display: block;
+    width: 85%;
+    min-width: 122px;
+    height: 32px;
+    margin: 0 auto;
+    padding: 0 28px 0 10px;
+    border: none;
+    border-radius: 4px;
+    color: black;
+    font-size: 14px !important;
+    cursor: pointer;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23133e72' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 9px center / 13px;
+}
+@media only screen and (max-width: 799px) {
+#items-page-main #sort-by {
+    width: 38%;
+    margin-left: 7%;
+}
+/* iPhones zoom in on anything smaller than 16px when tapped */
+#items-page-main #sort-choice {
+    width: 100%;
+    font-size: 16px !important;
+}
+}
+/* Gap under the button. The results count fills it, so it stays joined to the filters below */
+@media only screen and (min-width: 800px) {
+#items-page-main #top-bar-search {
+    height: 44px !important;
+}
+#items-page-main #results-number {
+    line-height: 44px;
+}
+}
