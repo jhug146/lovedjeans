@@ -25,9 +25,8 @@ window.addEventListener( "pageshow", function ( event ) {
         <form action="{% url 'items' %}" method="get" id="main-search-form"> 
           <div id='search-bar'>
             <div id='search-bar-div'>
-                {% load static %}
-                <img id='search-icon' src="{% static 'media/search-icon.png' %}">
-                <input name='search' id='search-input' value="{{ form_values.final.search }}">
+                <svg id='search-icon' viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+                <input name='search' id='search-input' placeholder="Search jeans" aria-label="Search jeans" enterkeyhint="search" value="{{ form_values.final.search }}">
             </div>
           </div>
           <div id='top-bar-search'>

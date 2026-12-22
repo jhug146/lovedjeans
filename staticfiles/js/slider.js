@@ -53,8 +53,3 @@ $(document).ready(function () {
 $(window).resize(function () {
     move_image(0);
 })
-$("#search-input").on("keypress", function (e) {
-    if (e.which === 13) {
-        location.href = "/items/?search=" + $("#search-input").val();
-    }
-});
