@@ -2632,6 +2632,7 @@ p {
 }
 .shipping-option p {
     margin: 0;
+    color: black;
     font-size: 16px;
 }
 .shipping-option p:first-of-type {
