@@ -90,7 +90,7 @@ window.addEventListener( "pageshow", function ( event ) {
 
             <h3>Closure</h3>
             {% for closure in form_values.final.cl %}
-              <input name='clo' type='checkbox' id='cl-{{ closure.0 }}' value='{{ closure.0 }}' {% if closure.1 %}checked{% endif %}>
+              <input name='cl' type='checkbox' id='cl-{{ closure.0 }}' value='{{ closure.0 }}' {% if closure.1 %}checked{% endif %}>
               <label for='cl-{{ closure.0 }}'>{{ closure.0 }}</label><br>
             {% endfor %}
           </div>
