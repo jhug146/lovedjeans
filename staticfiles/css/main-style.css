@@ -1594,6 +1594,8 @@ a.header-box:link:hover, a.header-box:visited:hover {
     background-color: white;
     width: 80%;
     margin: 1vh 10%;
+    padding: 1vw;
+    box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -1644,6 +1646,8 @@ a.header-box:link:hover, a.header-box:visited:hover {
 }
 #imgs-container {
     width: 50%;
+    padding: 0 1.5vw 1.5vw 1.5vw;
+    box-sizing: border-box;
     float: left;
 }
 #image-wheel {
