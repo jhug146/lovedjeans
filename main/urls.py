@@ -1,10 +1,14 @@
 from django.urls import path
 from . import views
+from .sitemaps import SITEMAPS
+from django.contrib.sitemaps.views import sitemap
 from django.conf.urls.static import static
 from django.conf import settings
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('robots.txt', views.robots, name='robots'),
+    path('sitemap.xml', sitemap, {'sitemaps': SITEMAPS}, name='sitemap'),
     path('add_to_cart/', views.add_to_cart),
     path('remove_from_cart/', views.remove_from_cart),
     path('items/', views.items, name='items'),

@@ -1,9 +1,26 @@
+from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
 from .. import utils as tools
+from .constants import WEBSITE_URL
 import logging
 
 contact_log = logging.getLogger("main.contact")
+
+# Only a request to well-behaved bots, not security. Don't add /item/ or /staticfiles/ here:
+# Google needs both to show products and their photos.
+ROBOTS_TXT = f"""User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /payment/
+Disallow: /admin_page/
+
+Sitemap: {WEBSITE_URL}/sitemap.xml
+"""
+
+
+def robots(request):
+    return HttpResponse(ROBOTS_TXT, content_type="text/plain")
 
 
 def returns(request):
