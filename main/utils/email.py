@@ -67,7 +67,7 @@ def send_sale_emails(items, shipping, order_num, payment_pending=False):
     full_address = ", ".join([part.strip() for part in address_parts if part.strip()])
 
     html = f"""
-    <html><head><style>#intro-div * {{color:black}} #details-div * {{color:black}} #total-div * {{color:white}} #items-div * {{color:white}}</style></head><body style='font-family:Helvetica,serif'>
+    <html><head><style>#intro-div * {{color:black}} #details-div * {{color:black}} #items-div * {{color:white}}</style></head><body style='font-family:Helvetica,Arial,sans-serif'>
         <div id='intro-div' style='color:black;background-color:#fcfcfc;font-size:16px;width:98%;max-width:660px;margin:1% auto;display:block'>
             <a style='text-decoration:none' href="https://www.lovedjeans.co.uk">
                 <p style='text-align:center;color:#B71B17;font-size:36px;margin:1vh 0'>LOVED JEANS</p>
@@ -80,23 +80,32 @@ def send_sale_emails(items, shipping, order_num, payment_pending=False):
                 <p style='margin-left:2%'>Your tracking number will follow once your order has been dispatched.</p>
             </div>
         <div id='items-div'>
+            <!-- One table for items and totals, so email clients can't leave gaps between the rows -->
+            <table width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#133e72' style='width:100%;border-collapse:collapse;background-color:#133e72;color:white;font-size:16px'>
     """
     for item in items:
         title = item["title"]
         main_image_url = HOST_URL + quote(f"{IMAGES_URL}{item['sku']}/{title.replace(' ', '-')}_0.jpg")
         html += f"""
-                <div style='font-size:16px;height:120px;background-color:#133e72;color:white;padding:1vh;margin:0.3% 0'>
-                    <!-- {item['sku']} -->
-                    <img style='float: left; width: 100px; height:100px; max-width:20vw; max-height: 20vw'
-                    src='{main_image_url}'>
-                    <p style='margin:3.5% 3%;float:left;display:block;width:50%'>{title}</p>
-                    <p style='margin:7% 0 0 2%;float:left;display:block;width:10%;text-align:center'>£{float_to_currency(item['price'])}</p>
-                </div>
+                <!-- {item['sku']} -->
+                <tr>
+                    <td width='80' style='width:80px;padding:12px 8px 12px 12px;border-bottom:1px solid #42658e'>
+                        <img width='80' height='80' style='display:block;width:80px;height:80px' src='{main_image_url}'>
+                    </td>
+                    <td style='padding:12px 4px;border-bottom:1px solid #42658e'>{title}</td>
+                    <td align='right' style='padding:12px 16px 12px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #42658e'>£{float_to_currency(item['price'])}</td>
+                </tr>
                 """
     html += f"""
-        </div><div id='total-div' style='text-align:center;width:100%;float:left;background-color:#133e72;color:white'>
-            <p style='float:left;width:50%'>Postage: £{float_to_currency(postage)}</p>
-            <p style='float:left;width:50%'>Total: £{float_to_currency(total)}</p>
+                <tr>
+                    <td colspan='2' align='right' style='padding:14px 4px 4px 12px;text-align:right'>Postage</td>
+                    <td align='right' style='padding:14px 16px 4px 8px;text-align:right;white-space:nowrap'>£{float_to_currency(postage)}</td>
+                </tr>
+                <tr>
+                    <td colspan='2' align='right' style='padding:4px 4px 14px 12px;text-align:right'>Total</td>
+                    <td align='right' style='padding:4px 16px 14px 8px;text-align:right;white-space:nowrap'>£{float_to_currency(total)}</td>
+                </tr>
+            </table>
         </div>
         <div id='details-div' style='margin:2% 2% 0 2%;float:left;width:96%'>
             <div style='font-size:16px;width:60%;float:left'>
