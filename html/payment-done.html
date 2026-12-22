@@ -11,6 +11,7 @@
     <h2>Your Order ID is: #{{ order_id }}</h2>
     <h2>Your tracking number will be emailed to you as soon as delivery has been booked</h2>
   </div>
+  {% if more_items %}
   <div id='more-items-div'>
     <h2>Some other items you may like:</h2>
     <div id='more-items'>
@@ -28,5 +29,6 @@
     {% endfor %}
     </div>
   </div>
+  {% endif %}
 </div>
 {% endblock %}

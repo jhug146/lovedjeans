@@ -179,13 +179,20 @@ def execute_payment(request):
     })
 
 def payment_done(request):
-    if request.method == "POST":
-        body = request.POST["details"]
-        details = json.loads(body)
+    # Opened directly (bot, typed address, back button): there is no order to show
+    if request.method != "POST":
+        return redirect("index")
+    try:
+        details = json.loads(request.POST.get("details", ""))
+        order_id = details["order_id"]
+    except (ValueError, KeyError, TypeError):
+        return redirect("index")
+
+    # The customer has already paid, so a problem finding suggestions must not break their confirmation
+    try:
         item = details["item"]
-        more_items = tools.get_recommended_items(item["gender"], item["size"], item["sku"])
-        context = {
-            "order_id": details["order_id"],
-            "more_items": more_items
-        }
-        return render(request, 'payment-done.html', context=context)
+        more_items = list(tools.get_recommended_items(item["gender"], item["size"], item["sku"]))
+    except Exception:
+        payment_log.exception("Could not get suggestions for the order confirmation page")
+        more_items = []
+    return render(request, "payment-done.html", context={"order_id": order_id, "more_items": more_items})
