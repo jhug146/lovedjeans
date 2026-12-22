@@ -4,6 +4,8 @@
 <title>{{ item.page_title }}</title>
 {% endblock %}
 
+{% block meta_description %}{{ item.search_summary }}{% endblock %}
+
 {% block extra_head %}
 <script type="application/ld+json">
 {

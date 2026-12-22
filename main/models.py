@@ -152,6 +152,19 @@ class Jean(models.Model):
         condition = (self.ebayCondition or "").strip().lower()
         return condition.startswith("new") or condition == "1000"  # 1000 is eBay's code for new with tags
     @property
+    def search_summary(self):
+        """Short description that search engines can show under the link to this item."""
+        if self.is_new:
+            condition = "New with tags"
+        else:
+            condition = "Used"
+            notes = " ".join((self.condition1 or "").split()).strip(" .")
+            if notes.lower() not in ("", "none"):
+                # Only the first part, as some notes are long. "See notes" means there is more on the page
+                first = re.split(r"[.,]", notes)[0].strip()
+                condition += f", {first[0].lower()}{first[1:]}" + ("" if first == notes else " (see notes)")
+        return f"{self.title}. {condition}. £{self.price:.2f} with free UK delivery."
+    @property
     def page_title(self):
         page_title = f"{self.gender} {self.model} {self.measuredSize} - Lovedjeans"
         return page_title
