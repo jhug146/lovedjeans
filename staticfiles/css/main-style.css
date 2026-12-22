@@ -2824,3 +2824,60 @@ header {
     font-size: 18px !important;
 }
 }
+
+/* Cart rows on phones: photo on the left, title above price, remove button on the right */
+@media only screen and (max-width: 799px) {
+#checkout-table, #checkout-table tbody {
+    display: block;
+    box-sizing: border-box;
+}
+/* !important because the payment page sets its own narrower width */
+#checkout-table {
+    width: 95vw !important;
+    margin: 0 2.5vw !important;
+}
+#checkout-table .item-box {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr) auto;
+    gap: 6px 14px;
+    align-items: center;
+    padding: 14px 8px 14px 14px;
+}
+#checkout-table .item-box td {
+    display: block;
+    width: auto;
+    padding: 0;
+}
+#checkout-table .item-image-cell {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+#checkout-table .item-title-cell {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+}
+#checkout-table .item-price-cell {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+}
+#checkout-table .remove-cell {
+    grid-column: 3;
+    grid-row: 1 / 3;
+}
+#checkout-table .item-box-image {
+    display: block;
+    height: auto;
+}
+#checkout-table .item-box-title, #checkout-table .item-box-price {
+    margin: 0;
+    text-align: left;
+    font-size: 16px !important;
+    line-height: 1.35;
+}
+#checkout-table .item-box-price {
+    font-size: 18px !important;
+    font-weight: bold;
+}
+}
