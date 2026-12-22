@@ -15,7 +15,7 @@
       <input placeholder='Email' type='text' name='email' required id='postcode-email'>
       <input placeholder='Phone Number' type='text' name='phone' id='postcode-phonenumber' required>
       <input placeholder='Address 1' type='text' name='address1' id='postcode-address1' required>
-      <input placeholder='Address 2' type='text' name='address2' id='postcode-address2' required>
+      <input placeholder='Address 2 (optional)' type='text' name='address2' id='postcode-address2'>
       <input placeholder='Town' type='text' name='town' id='postcode-town' id='postcode-town' required>
       <input placeholder='State/County' type='text' name='county' id='postcode-county' required>
       <input placeholder='Postcode' type='text' name='postcode' id='postcode-input' required>
@@ -278,15 +278,16 @@
               region = "UK-2";
             }
           }
-          const fields = ["#postcode-firstname", "#postcode-surname","#postcode-input","#postcode-address1","#postcode-address2","#postcode-town","#postcode-email","#postcode-phonenumber","#postcode-country"];
+          // Keep in step with REQUIRED_FIELDS in main/views/payment.py
+          const fields = ["#postcode-firstname", "#postcode-surname","#postcode-email","#postcode-phonenumber","#postcode-address1","#postcode-town","#postcode-input","#postcode-country"];
           for (let i=0; i<fields.length; i+=1) {
-            if (!$(fields[i]).val()) {
-              alert("Please fill in all fields");
+            if (!($(fields[i]).val() || "").trim()) {
+              alert("Please fill in: " + ($(fields[i]).attr("placeholder") || "Country"));
+              $(fields[i]).focus();
               return undefined;
             }
           }
           let request_body = JSON.stringify({
-            "cart": JSON.parse("{{ js_data }}".replaceAll("&quot;",'"')),
             "shipping": {
                 "firstname": $("#postcode-firstname").val(),
                 "surname": $("#postcode-surname").val(),
@@ -312,6 +313,9 @@
         });
         async function validateCaptcha() {
           let body = get_request_body();
+          if (!body) {
+            return;
+          }
           $("input[name='details']").val(body);
           if (grecaptcha.getResponse()) {
             await $.post(
@@ -368,9 +372,8 @@ function change_postage(option) {
   } else {
     option += 1;
   }
-  let cart = JSON.parse("{{cart}}".replace(/&#x27;/g, '"'));
   let postage_total = postage_pricing[option][0];
-  postage_total += postage_pricing[option][1] * (cart.cart.length - 1);
+  postage_total += postage_pricing[option][1] * ({{ cart.cart|length }} - 1);
   console.log(postage_total, "{{ total }}")
   $("#total-price").children().eq(1).text("Postage: £" + zeros_append(String(round2dp(postage_total))));
   $("#total-price").children().eq(2).text("Total: £" + zeros_append(String(round2dp(postage_total + Number("{{ total }}")))));

@@ -39,6 +39,7 @@
 <div id='paypal-div'>
     <script src="https://www.paypal.com/sdk/js?client-id=ATqSTtYgmL3BEZrDpmwFYJVuSkTMyaAfzuhE_P840jCmv09ffgRWgLyxyLljngbNapn96ZhfmDCRUIWe&currency=GBP"></script>
     <div id="paypal-button-container"></div>
+    {{ details|json_script:"payment-details" }}
     <script>
     var payment_error = "";
     var paypal_buttons_made = false;
@@ -67,13 +68,9 @@
         paypal.Buttons({
           env: 'production',
           createOrder: function(data, actions) {
-            let body = "{{ details }}".replace(/&quot;/g, '"');
-            if (body) {
-              return post_payment("{% url 'make_payment' %}", body,
-                "Sorry, we could not start your payment. You have not been charged. Please try again.");
-            } else {
-              return null;
-            }
+            let body = document.getElementById("payment-details").textContent;
+            return post_payment("{% url 'make_payment' %}", body,
+              "Sorry, we could not start your payment. You have not been charged. Please try again.");
           },
           onApprove: function(data, actions) {
             let body = JSON.stringify({ orderID: data.orderID });

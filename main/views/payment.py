@@ -7,7 +7,7 @@ from .. import utils as tools
 from .constants import WEBSITE_URL
 from decimal import Decimal
 from django.db import transaction
-import json, logging
+import json, logging, time
 
 payment_log = logging.getLogger("main.payment")
 
@@ -16,6 +16,21 @@ SHIPPING_FIELDS = (
     "firstname", "surname", "postcode", "address1", "address2", "address3", "address4",
     "email", "phonenumber", "country", "method", "price", "postage", "total"
 )
+REQUIRED_FIELDS = ("firstname", "surname", "postcode", "address1", "address3", "email", "phonenumber", "country")
+
+# Seconds. PayPal calls can take another 26 after this, and gunicorn kills the request at 45 (its --timeout).
+# Being killed after charging could lose the order, so keep this + 26 well below gunicorn's limit.
+MAX_WAIT_BEFORE_CHARGING = 12
+
+def clean_shipping(content):
+    """Returns the delivery details from the checkout form, or None if any are missing or invalid."""
+    try:
+        shipping = {field: str(content["shipping"].get(field) or "").strip() for field in SHIPPING_FIELDS}
+    except (KeyError, TypeError, AttributeError):
+        return None
+    if shipping["method"] not in tools.SHIPPING_COSTS or not all(shipping[field] for field in REQUIRED_FIELDS):
+        return None
+    return shipping
 
 
 @csrf_exempt
@@ -25,20 +40,25 @@ def checkout_captcha(request):
 
 def payment(request):
     if request.method == "POST":
-        details = request.POST["details"]
         try:
-            shipping = json.loads(details)["shipping"]
-        except json.JSONDecodeError:
-            return HttpResponse("Sorry, there was an error processing your payment: " + str(details))
+            shipping = clean_shipping(json.loads(request.POST.get("details", "")))
+        except ValueError:
+            shipping = None
+        if not shipping:
+            return redirect("checkout")
         cart = tools.get_cart(request)
+        if not cart:
+            return redirect("cart")
         items = [models.Jean.objects.get(sku=item['sku']) for item in cart]
         postage = float(tools.get_shipping(shipping["method"], items))
         price = float(tools.cart_total(cart))
+        total = tools.float_to_currency(round(price + postage, 2))
         context = {
-            "details": details,
+            # What make_payment will charge for. It uses the same cart as the page, so they always match
+            "details": {"cart": cart, "shipping": shipping, "shown_total": total},
             "price": tools.float_to_currency(price),
             "postage": tools.float_to_currency(postage),
-            "total": tools.float_to_currency(round(price + postage, 2)),
+            "total": total,
             "cart": items
         }
         return render(request, "payment.html", context=context)
@@ -59,11 +79,13 @@ def make_payment(request):
     try:
         content = json.loads(request.body)
         skus = {str(item["sku"]) for item in content["cart"]}
-        shipping = {field: str(content["shipping"].get(field) or "") for field in SHIPPING_FIELDS}
-    except (ValueError, KeyError, TypeError, AttributeError):
+    except (ValueError, KeyError, TypeError):
         return payment_error("Payment request is invalid.")
-    if not skus or shipping["method"] not in tools.SHIPPING_COSTS:
+    if not skus:
         return payment_error("Payment request is invalid.")
+    shipping = clean_shipping(content)
+    if not shipping:
+        return payment_error("Sorry, some of your delivery details are missing. Please go back to the checkout and fill them in.")
 
     jeans = models.Jean.objects.filter(sku__in=skus, price__gt=0)
     items = [{"title": jean.title, "price": str(jean.price), "sku": jean.sku} for jean in jeans]
@@ -73,6 +95,8 @@ def make_payment(request):
     price = float(tools.cart_total(items))
     postage = float(tools.get_shipping(shipping["method"], items))
     total = tools.float_to_currency(round(price + postage, 2))
+    if content.get("shown_total", total) != total:
+        return payment_error("Sorry, a price has changed since you opened this page. You have not been charged. Please go back to your cart to see the new total.")
     shipping["price"] = f"Price: £{tools.float_to_currency(price)}"
     shipping["postage"] = f"Postage: £{tools.float_to_currency(postage)}"
     shipping["total"] = f"Total: £{total}"
@@ -91,6 +115,7 @@ def make_payment(request):
 
 def execute_payment(request):
     ID_START = 27091
+    started = time.monotonic()
     if request.method != "POST" or not from_payment_page(request):
         return payment_error("Payment execution is invalid.")
     try:
@@ -112,6 +137,8 @@ def execute_payment(request):
             jeans = [models.Jean.objects.select_for_update().filter(id=id).first() for id in ids]
             if None in jeans or len(jeans) != len(skus):
                 return payment_error("Sorry, an item in your cart has just been sold. You have not been charged.", 409)
+            if time.monotonic() - started > MAX_WAIT_BEFORE_CHARGING:
+                return payment_error("Sorry, the site is busy. You have not been charged. Please try again.", 503)
 
             # The order is saved before charging, so a database problem can't lose a paid order.
             # If anything below fails, the transaction undoes the save.

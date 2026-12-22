@@ -1,11 +1,29 @@
 import os
 import sys
 
+import requests
 from paypalcheckoutsdk.orders import OrdersCreateRequest, OrdersCaptureRequest, OrdersGetRequest
 from paypalcheckoutsdk.core import PayPalHttpClient, LiveEnvironment
 
 from .. import models
 from .tools import get_shipping
+
+# (connect, read) seconds. Gunicorn kills a request after 45 seconds (its --timeout), which could leave
+# a customer charged with no order and no alert. Taking a payment makes up to three calls (log in,
+# capture, check), so these add up to 26 seconds, on top of MAX_WAIT_BEFORE_CHARGING in views/payment.py.
+# Don't raise them without raising gunicorn's limit.
+SHORT_TIMEOUT = (2, 4)
+ORDER_TIMEOUT = (2, 12)
+
+
+class RequestsWithTimeout:
+    @staticmethod
+    def request(method, url, **kwargs):
+        slow = method == "POST" and "/checkout/orders" in url
+        return requests.request(method, url, timeout=ORDER_TIMEOUT if slow else SHORT_TIMEOUT, **kwargs)
+
+# PayPal's library has no timeout setting, so replace the 'requests' that its HTTP client uses
+sys.modules[PayPalHttpClient.__bases__[0].__module__].requests = RequestsWithTimeout
 
 
 class PayPalClient:
@@ -115,12 +133,15 @@ class CreateOrder(PayPalClient):
                   "name": {
                     "full_name": shipping["firstname"] + " " + shipping["surname"],
                   },
-                  "address_line_1": shipping["address1"],
-                  "address_line_2": shipping["address2"],
-                  "admin_area_2": shipping["address3"],
-                  "admin_area_1": shipping["address4"],
-                  "postal_code": shipping["postcode"],
-                  "country_code": shipping["country"]
+                  # Optional fields are left out when blank
+                  **{key: value for key, value in {
+                    "address_line_1": shipping["address1"],
+                    "address_line_2": shipping["address2"],
+                    "admin_area_2": shipping["address3"],
+                    "admin_area_1": shipping["address4"],
+                    "postal_code": shipping["postcode"],
+                    "country_code": shipping["country"]
+                  }.items() if value}
                 }
               }
             }

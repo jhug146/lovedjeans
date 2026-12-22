@@ -26,8 +26,7 @@ def checkout(request):
     cart = tools.get_cart(request)
     context = {
         'cart': {'cart': cart},
-        'total': tools.cart_total(cart),
-        'js_data': simplejson.dumps(cart)
+        'total': tools.cart_total(cart)
     }
     return render(request, 'checkout.html', context=context)
 

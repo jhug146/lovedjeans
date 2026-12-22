@@ -56,6 +56,11 @@ def alert_admins(subject, message):
 def send_sale_emails(items, shipping, order_num, payment_pending=False):
     shipping_full = SHIPPING_NAMES[shipping['method']]
     postage = get_shipping(shipping['method'], items)
+    total = float(cart_total(items)) + float(postage)
+    customer_email, customer_name = shipping['email'], shipping['firstname']
+    greeting_name = escape(customer_name.lower().capitalize())
+    # Customers type these, so escape them before they go into the email's HTML
+    shipping = {field: escape(value) for field, value in shipping.items()}
     address_parts = (shipping['address1'], shipping['address2'], shipping['address3'], shipping['address4'])
     full_address = ", ".join([part.strip() for part in address_parts if part.strip()])
 
@@ -67,7 +72,7 @@ def send_sale_emails(items, shipping, order_num, payment_pending=False):
             </a>
             <div>
                 <p style='font-size:22px;margin-left:1%'>Thank you for your order!</p>
-                <p style='margin-left:2%'>Hi {shipping['firstname'].lower().capitalize()},</p>
+                <p style='margin-left:2%'>Hi {greeting_name},</p>
                 <p style='margin-left:2%'>We have received your order and payment.</p>
                 <p style='margin-left:2%'>Your jeans will be dispatched within the next 24 hours.</p>
                 <p style='margin-left:2%'>Your tracking number will follow once your order has been dispatched.</p>
@@ -89,7 +94,7 @@ def send_sale_emails(items, shipping, order_num, payment_pending=False):
     html += f"""
         </div><div id='total-div' style='text-align:center;width:100%;float:left;background-color:#133e72;color:white'>
             <p style='float:left;width:50%'>Postage: £{float_to_currency(postage)}</p>
-            <p style='float:left;width:50%'>Total: £{float_to_currency(cart_total(items))}</p>
+            <p style='float:left;width:50%'>Total: £{float_to_currency(total)}</p>
         </div>
         <div id='details-div' style='margin:2% 2% 0 2%;float:left;width:96%'>
             <div style='font-size:16px;width:60%;float:left'>
@@ -113,7 +118,7 @@ def send_sale_emails(items, shipping, order_num, payment_pending=False):
         admin_subject = "PAYMENT PENDING, CHECK PAYPAL BEFORE SHIPPING - " + admin_subject
     for email, name in ADMINS:
         threading.Thread(target=_send_email, args=(html, admin_subject, email, name)).start()
-    threading.Thread(target=_send_email, args=(html, "Lovedjeans - Thank You For Your Order", shipping['email'], shipping['firstname'])).start()
+    threading.Thread(target=_send_email, args=(html, "Lovedjeans - Thank You For Your Order", customer_email, customer_name)).start()
 
 
 def question(request):
