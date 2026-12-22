@@ -39,7 +39,8 @@ def verify_captcha(code):
         data = {
             "secret": CAPTCHA_SECRET,
             "response": code
-        }
+        },
+        timeout=10
     )
     return response.json()["success"]
 

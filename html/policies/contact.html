@@ -14,9 +14,10 @@
     <li>United Kingdom</li>
     <li>Registered in England and Wales, company no. {{ business.company_number }}</li>
   </ul>
+  {% if error %}<p role='alert' style='color:#B71B17'><strong>Your message has not been sent.</strong> {{ error }}</p>{% endif %}
   <form id='contact-form' action="{% url 'contact_form' %}" method="post"> {% csrf_token %}
-    <label for='email-contact'>Your Email:</label><input pattern="^((([!#$%&'*+\-/=?^_`{|}~\w])|([!#$%&'*+\-/=?^_`{|}~\w][!#$%&'*+\-/=?^_`{|}~\.\w]{0,}[!#$%&'*+\-/=?^_`{|}~\w]))[@]\w+([-.]\w+)*\.\w+([-.]\w+)*)$" id='email-contact' type='text' name='email' placeholder='Your email' required>
-    <label for='question-contact'>Your Message:</label><textarea id='question-contact' placeholder='Your message' rows='7' name='info' required></textarea>
+    <label for='email-contact'>Your Email:</label><input pattern="^((([!#$%&'*+\-/=?^_`{|}~\w])|([!#$%&'*+\-/=?^_`{|}~\w][!#$%&'*+\-/=?^_`{|}~\.\w]{0,}[!#$%&'*+\-/=?^_`{|}~\w]))[@]\w+([-.]\w+)*\.\w+([-.]\w+)*)$" id='email-contact' type='text' name='email' placeholder='Your email' value="{{ email }}" required>
+    <label for='question-contact'>Your Message:</label><textarea id='question-contact' placeholder='Your message' rows='7' name='info' required>{{ message }}</textarea>
     <div class="g-recaptcha" data-sitekey="6LdMvKAqAAAAANgsuQeP0zZuSLk-b030Pg2qNRB6"></div>
     <input value='Submit' type='submit' id='contact-submit'>
   </form>
