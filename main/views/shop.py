@@ -158,15 +158,13 @@ def sold_item(request, sku):
     re-crawling the page and its images much sooner. Visitors from old links get
     similar live items instead of a dead end.
     """
-    gender = ""
-    order = models.Orders.objects.filter(sku=sku).order_by("-sale_date").first()
-    if order:  # only website sales are recorded; eBay/Vinted sales leave no trace
-        title = order.title.lower()
-        gender = "women" if title.startswith("womens") else "men" if title.startswith("mens") else ""
+    gender, size = tools.get_sold_item_details(sku)
     suggestions = models.Jean.objects.filter(price__gt=0)
     if gender:
         suggestions = suggestions.filter(gender=gender)
-    context = {"more_items": suggestions.order_by("?")[:8], "gender": gender}
+    if size:
+        suggestions = suggestions.filter(measuredSize=size)
+    context = {"more_items": suggestions.order_by("?")[:8], "gender": gender, "size": size}
     return render(request, "item-sold.html", context=context, status=410)
 
 @csrf_exempt

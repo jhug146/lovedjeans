@@ -1,12 +1,18 @@
 import json
+import logging
 import os
+import re
 import subprocess
 
+from django.db import transaction
 from django.db.models import Q
+from django.utils import timezone
 
 from .. import models
 from .tools import HOST_URL
 from .images import get_images
+
+sold_log = logging.getLogger("main.sold")
 
 
 def get_cart(request):
@@ -22,6 +28,37 @@ def get_cart(request):
 def get_recommended_items(gender, size, sku):
     items = models.Jean.objects.filter(gender=gender, measuredSize=size).filter(~Q(sku=sku)).order_by("?")[:4]
     return items
+
+def remember_sold_items(jeans):
+    """Save the size and gender of items that are about to be deleted, for their sold pages."""
+    for jean in jeans:
+        gender = jean.gender.lower()
+        try:
+            with transaction.atomic():  # so a failure here can't undo the sale it is part of
+                models.SoldItem.objects.update_or_create(sku=jean.sku, defaults={
+                    "gender": gender if gender in ("men", "women") else "",
+                    "size": jean.measuredSize if re.fullmatch(r"W\d+ L\d+", jean.measuredSize) else "",
+                    "sold_date": timezone.now()
+                })
+        except Exception:
+            sold_log.exception("Could not save the size and gender of sold item %s", jean.sku)
+
+def get_sold_item_details(sku):
+    """Gender ("men"/"women") and size ("W32 L30") of a sold item, each "" if unknown."""
+    sold = models.SoldItem.objects.filter(sku=sku).first()
+    if sold:
+        return sold.gender, sold.size
+    order = models.Orders.objects.filter(sku=sku).exclude(title="").order_by("-sale_date").first()
+    return details_from_title(order.title) if order else ("", "")
+
+def details_from_title(title):
+    if re.search(r"\b(womens|ladies|size \d+)\b", title, re.IGNORECASE):  # only women's titles give a dress size
+        gender = "women"
+    else:
+        gender = "men" if re.search(r"\bmens\b", title, re.IGNORECASE) else ""
+    # Titles can give two waists, "W31 W32 L30". The last is the measured one, as in measuredSize
+    size = re.search(r"\b(W\d+) (L\d+)\b", title)
+    return gender, " ".join(size.groups()) if size else ""
 
 def get_analytic_data():
     views = []

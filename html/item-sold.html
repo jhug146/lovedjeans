@@ -14,7 +14,7 @@
 <div id='main-item-div'>
   <div id='more-items-div'>
     <h2>Sorry, this pair has sold</h2>
-    <p>Every pair we sell is one of a kind, so this one won't be back. Here are some similar jeans you might like:</p>
+    <p>Every pair we sell is one of a kind, so this one won't be back.{% if more_items %} Here are some {% if size %}similar{% else %}other{% endif %} jeans you might like:{% endif %}</p>
     <div id='more-items'>
     {% for item in more_items %}
       <div class='more-items-box'>

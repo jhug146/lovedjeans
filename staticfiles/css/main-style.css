@@ -2375,6 +2375,9 @@ a#next-page:hover, a#prev-page:hover {
     color: black;
     text-align: center;
 }
+#more-items-div > p + #more-items {
+    margin-top: 24px;
+}
 #more-items-div > p a {
     color: #133e72;
     text-decoration: underline;

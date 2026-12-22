@@ -81,6 +81,18 @@ class Orders(models.Model):
     def __str__(self):
         return self.title
 
+class SoldItem(models.Model):
+    """What the sold item page needs to suggest similar jeans, as sold items are deleted from the products table.
+
+    prune_sold_images removes these after a year.
+    """
+    sku = models.CharField(max_length=10, unique=True)
+    gender = models.CharField(max_length=10)  # "men", "women", or "" if unknown
+    size = models.CharField(max_length=25)    # as in Jean.measuredSize, "W32 L30", or "" if unknown
+    sold_date = models.DateTimeField(db_index=True)
+    def __str__(self):
+        return self.sku
+
 class Jean(models.Model):
     title = models.CharField(max_length=100)
     sku = models.CharField(max_length=10)

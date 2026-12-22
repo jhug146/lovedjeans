@@ -7,6 +7,7 @@ import json
 import requests
 
 from .. import models
+from .queries import remember_sold_items
 from .tools import ADMINS, SHIPPING_NAMES, IMAGES_URL, HOST_URL, get_shipping, cart_total, float_to_currency
 
 def _send_email(html, subject, email, name):
@@ -39,6 +40,7 @@ def order_shipping_string(shipping):
     return ",".join([*shipping.values(), SHIPPING_NAMES[shipping['method']]])
 
 def record_sale(jeans, shipping):
+    remember_sold_items(jeans)
     for jean in jeans:
         models.Orders.objects.create(
             shipping = order_shipping_string(shipping),

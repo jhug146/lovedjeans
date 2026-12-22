@@ -123,6 +123,7 @@ def delete_item(request):
 
     sku = request.POST["sku"]
     try:
+        tools.remember_sold_items(models.Jean.objects.filter(sku=sku))
         models.Jean.objects.filter(sku=sku).delete()
     except models.Jean.DoesNotExist:
         pass
