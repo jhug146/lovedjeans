@@ -998,8 +998,15 @@ a:visited {
     background-color: white;
     margin: 3vh 0;
 }
-.more-items-price {
-    margin: 0 0 2vh 5vw;
+.more-items-box .product-title {
+    height: auto;
+    margin: 12px 4vw 6px 4vw;
+    font-size: 17px !important;
+    line-height: 1.35;
+}
+.more-items-box .more-items-price {
+    margin: 0 4vw 16px 4vw;
+    font-size: 19px !important;
 }
 .product-image {
     width: 100%;
