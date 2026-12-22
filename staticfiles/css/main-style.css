@@ -972,12 +972,12 @@ a:visited {
 }
 .more-items-box .product-title {
     height: auto;
-    margin: 12px 4vw 6px 4vw;
+    margin: 4px 4vw 16px 4vw;
     font-size: 16px !important;
     line-height: 1.35;
 }
 .more-items-box .more-items-price {
-    margin: 0 4vw 16px 4vw;
+    margin: 12px 4vw 0 4vw;
     font-size: 19px !important;
 }
 .product-image {
@@ -1570,11 +1570,12 @@ a.header-box:link:hover, a.header-box:visited:hover {
     text-align: center;
 }
 .more-items-box .product-title {
+    margin: 0.3vw 0.5vw 0.5vw 0.5vw;
     font-size: max(14px, 0.9vw) !important;
 }
 .more-items-price {
     font-size: max(17px, 1.1vw) !important;
-    margin: auto 0.5vw 1vw 0.5vw;
+    margin: 0.5vw 0.5vw 0 0.5vw;
     color: black;
 }
 .more-items-box {

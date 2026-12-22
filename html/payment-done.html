@@ -21,10 +21,10 @@
           {% load static %}
           <img class='product-image' alt='This image could not be displayed' src="{{ item.thumbnail }}" loading="lazy">
         </a>
+        <p class='more-items-price'>£{{ item.price|floatformat:2 }}</p>
         <a class="title-jquery" href="{% url 'item' sku=item.sku %}">
           <h3 class='product-title'>{{ item.title }}</h3>
         </a>
-        <p class='more-items-price'>£{{ item.price|floatformat:2 }}</p>
       </div>
     {% endfor %}
     </div>
