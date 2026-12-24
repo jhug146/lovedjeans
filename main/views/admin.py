@@ -183,6 +183,42 @@ def get_stock_csv(request):
                 return response
     return HttpResponse("")
 
+def has_approved_login(request):
+    username = request.POST.get("username", "")
+    password = request.POST.get("password", "")
+    return username in APPROVED_USERS and authenticate(request, username=username, password=password) is not None
+
+@csrf_exempt
+def upload_vinted_sale(request):
+    """The deleter sends each Vinted sale here."""
+    if not has_approved_login(request):
+        return HttpResponse("Failure", status=403)
+    try:
+        tools.save_vinted_sale(json.loads(request.POST["sale"]))
+    except Exception as e:
+        upload_log.exception("upload_vinted_sale failed")
+        return HttpResponse(f"Failure - {type(e).__name__}: {e}", status=500)
+    return HttpResponse("Success")
+
+@csrf_exempt
+def get_vinted_csv(request):
+    """Vinted sales between two optional dates, "from" and "to", both included and written like 2026-12-31."""
+    if not has_approved_login(request):
+        return HttpResponse("Failure", status=403)
+    try:
+        start, end = (
+            datetime.date.fromisoformat(request.POST[name]) if request.POST.get(name) else None
+            for name in ("from", "to")
+        )
+    except ValueError:
+        return HttpResponse("Failure - Dates must be written like 2026-12-31", status=400)
+
+    buffer = io.StringIO()
+    csv.writer(buffer).writerows(tools.get_vinted_sales_data(start, end))
+    response = HttpResponse(buffer.getvalue(), content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = "attachment; filename=lovedjeans_vinted_sales.csv"
+    return response
+
 @csrf_exempt
 def get_deleter_status(request):
     if request.method == "POST":

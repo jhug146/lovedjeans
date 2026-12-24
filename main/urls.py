@@ -46,5 +46,7 @@ urlpatterns = [
     path('admin_page/', views.admin_page, name='admin_page'),
     path('get_csv_orders/', views.get_orders_csv),
     path('get_csv_stock/', views.get_stock_csv),
+    path('get_csv_vinted/', views.get_vinted_csv),
+    path('upload_vinted_sale/', views.upload_vinted_sale),
     path('is_deleter_running/', views.get_deleter_status)
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

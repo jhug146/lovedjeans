@@ -1,3 +1,4 @@
+import datetime
 import json
 import logging
 import os
@@ -106,6 +107,41 @@ def get_order_data():
             order.sale_date
         ))
     return orders_data
+
+def save_vinted_sale(sale):
+    """Sending a sale again replaces it, so the deleter can safely repeat one."""
+    with transaction.atomic():
+        models.VintedSale.objects.filter(email_id=sale["email_id"]).delete()
+        for item in sale["items"]:
+            models.VintedSale.objects.create(
+                email_id=sale["email_id"],
+                sold_at=datetime.datetime.fromisoformat(sale["sold_at"]),
+                buyer=sale["buyer"],
+                postage=sale["postage"],
+                order_number=sale["order_number"],
+                **item
+            )
+
+def get_vinted_sales_data(start, end):
+    """Sales from the start date to the end date, both included. None means no limit."""
+    sales = models.VintedSale.objects.order_by("sold_at", "id")
+    if start:
+        sales = sales.filter(sold_at__gte=timezone.make_aware(datetime.datetime.combine(start, datetime.time.min)))
+    if end:
+        sales = sales.filter(sold_at__lte=timezone.make_aware(datetime.datetime.combine(end, datetime.time.max)))
+    sales_data = [("date", "sku", "code", "title", "price", "buyer", "order_postage", "order_number")]
+    for sale in sales:
+        sales_data.append((
+            timezone.localtime(sale.sold_at).strftime("%Y-%m-%d %H:%M:%S"),
+            sale.sku,
+            f"#{sale.code}" if sale.code else "",  # without the #, Excel turns codes like 56E18 into numbers
+            sale.title,
+            sale.price,
+            sale.buyer,
+            sale.postage,
+            sale.order_number
+        ))
+    return sales_data
 
 def get_stock_data():
     stock = models.Jean.objects.all()

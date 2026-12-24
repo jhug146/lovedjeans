@@ -93,6 +93,20 @@ class SoldItem(models.Model):
     def __str__(self):
         return self.sku
 
+class VintedSale(models.Model):
+    """An item sold on Vinted. The deleter sends these, as it reads Vinted's sale emails."""
+    email_id = models.CharField(max_length=255, db_index=True)  # shared by all the items in a bundle
+    sold_at = models.DateTimeField(db_index=True)
+    sku = models.CharField(max_length=10)          # "" if the listing's title had no code
+    code = models.CharField(max_length=5)          # the code in the listing's title, without the #
+    title = models.CharField(max_length=255)
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+    buyer = models.CharField(max_length=100)
+    postage = models.DecimalField(max_digits=8, decimal_places=2, null=True)  # for the whole order
+    order_number = models.CharField(max_length=30)
+    def __str__(self):
+        return self.title
+
 class Jean(models.Model):
     title = models.CharField(max_length=100)
     sku = models.CharField(max_length=10)
